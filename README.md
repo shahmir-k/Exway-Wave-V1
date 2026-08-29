@@ -1,40 +1,81 @@
-# Exway-Wave-V1
-my owner log of the Exway Wave V1
+# Exway Wave V1
 
+An owner log for an Exway Wave V1 — and, increasingly, a reference for anyone else still
+running one.
 
+Exway has moved on from this generation. The app it needs was delisted, the support page
+that points owners to that app points at a dead link, and parts of Exway's backend no
+longer answer at all. Everything here is an attempt to make sure that a board which still
+works fine doesn't become unusable because the software around it evaporated.
 
-Bought the board used on Wednesday June 3rd, 2026. It came with the riot belt drivetrain. As well as the 105mm orange exway cloudwheels. 
+This board has also been run over by a car and rebuilt, so a fair amount of what's here is
+teardown knowledge that isn't written down anywhere else.
 
+## Start here
 
-## The app
+| If you want to… | Go to |
+| --- | --- |
+| Get the app that actually works with this board | [The app archive](archive/README.md) |
+| Pair the board with an Android phone | [Pairing guide](docs/pairing.md) |
+| Understand how the board talks over Bluetooth | [BLE protocol](docs/protocol/README.md) |
+| Repair or waterproof a Wave | [Repairs](docs/repairs/README.md) |
+| Know what's inside the battery | [BMS notes](docs/bms/README.md) |
 
-The Wave V1 needs the **original Exway app** (`com.exway.app`). It is not the app you get
-by searching the Play Store today — that one is **ExSkate**, which only supports R3 remotes
-and third-generation hardware. Exway delisted the old app, so there is no store to get it
-from any more.
+## The board
 
-Every version of it is archived in this repo: **[archive/](archive/)** — start with
-[1.8.1](archive/android/Exwayboard_1.8.1_vc38.apk), the final release. See
-[archive/README.md](archive/README.md) for install steps, checksums, and the mirror links
-the files came from.
+Bought used on Wednesday 3 June 2026. Riot belt drivetrain, 105 mm orange Exway
+Cloudwheels. Motor and ESC are Hobbywing; the drive belt is a Continental Synchrobelt.
+Full detail in [docs/board/specs.md](docs/board/specs.md).
 
-On iOS the app is [still on the App Store](https://apps.apple.com/us/app/exwayboard-a-smarter-e-board/id1321723873)
-as "Exwayboard, a smarter E-board".
+![The Exway Wave V1 this repo documents, on the day it was bought](media/board/board-as-acquired-01.jpg)
 
-## Pairing with Android
+## What's here
 
-Install the archived app first (see above) — the current Play Store app will not pair with
-this board.
+### [archive/](archive/README.md) — preserved
 
+All twelve releases of the original Exway Android app (`com.exway.app`), 1.3.2 through
+1.8.1, with checksums and provenance. Every file verifies against Google Play's app-signing
+key, so they're the genuine store binaries rather than mirror repacks.
 
-Pairing on android is a little finicky. For each connection attempt you have to ensure that you have power cycled the board and restarted the app. 
+**The short version for a Wave owner in a hurry:** you need
+[1.8.1](archive/android/Exwayboard_1.8.1_vc38.apk). The app in the Play Store today is
+ExSkate, which only supports R3 remotes and won't talk to this board.
 
-1. Press the power button 7 times fast. The back light will turn red and the circle lights will flash in clockwise manner.
-2. Do any necessary firmware updates. If you cannot connect at this stage then this could signal a hardware problem.
-3. Power cycle the board, but this time turn it on by holding the power button for 8 seconds. You should see the backlight turn blue and the circle lights flash in an anti-clockwise pattern.
-4. Hold the button on the remote for 5 seconds.
-5. Go into the first option. Re-pair to connection 1.
-6. The remote and board should now be connected
-7. Power cycle the board. Turn it on normally this time.
-8. Now that the board is turned on normally, restart your phone app and connect. It should connect and give you all options.
-9. After disconnecting you have to power cycle the board into normal boot before it will connect again. 
+### [docs/](docs/) — written here
+
+| Document | Covers | Status |
+| --- | --- | --- |
+| [Pairing](docs/pairing.md) | The Android pairing procedure that actually works | Working |
+| [Board specs](docs/board/specs.md) | This board's identity, config, firmware, history | Partial |
+| [BLE protocol](docs/protocol/README.md) | Services, framing, commands, telemetry | In progress |
+| [UUID map](docs/protocol/uuids.md) | Every BLE UUID in the app, with confidence markers | Partial |
+| [Method](docs/protocol/method.md) | How the protocol work is done and re-checked | Working |
+| [BMS](docs/bms/README.md) | Battery management board — identity, terminals, connectors | Partial |
+| [Repairs](docs/repairs/README.md) | Crash damage, pack rebuild, waterproofing | Scaffold |
+
+The BMS is a `G40N-1-U08`, date-coded `2025-09-26` — a part number that appears nowhere on
+the open web, which is much of the reason these notes exist.
+
+### [media/](media/README.md) — images
+
+22 photographs spanning purchase, riding, teardown and coating, rotated upright and
+downscaled. Also a shot list of what's still missing — chiefly a legible marking on the BMS
+controller, which would unlock most of the open questions in the BMS notes.
+
+## About the status labels
+
+Several documents are marked **Scaffold**. They have complete structure and explicit
+`TODO` markers naming each specific fact still needed, but the content is first-hand bench
+knowledge that hasn't been written up yet. They're published in that state deliberately —
+the structure is useful, and a visible gap is more honest than a page that reads as
+finished while quietly omitting the part that matters.
+
+Nothing in the repair or BMS documents is invented or researched from elsewhere. Facts read
+off a photograph are marked **observed**, deductions are marked **inferred**, and where a
+fact isn't there yet, it says so.
+
+## Corrections
+
+If something here is wrong — particularly in the protocol or BMS notes, where claims are
+marked *confirmed* or *inferred* — open an issue. An inferred claim that turns out to be
+wrong is expected; a confirmed one that's wrong is a bug worth knowing about.

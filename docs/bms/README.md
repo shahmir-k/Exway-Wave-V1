@@ -1,0 +1,156 @@
+# BMS reverse engineering
+
+What the Wave's battery management board is, what it does, and what it reports.
+
+This exists because diagnosing a crash-damaged pack meant understanding the BMS rather
+than trusting it — and because none of it is documented by Exway anywhere.
+
+> Related: [battery repair](../repairs/battery-repair.md) is the practical work this
+> informed. [The BLE protocol notes](../protocol/README.md) cover how pack data reaches the
+> app, which is a separate hop — BMS to ESC to phone.
+
+## Evidence status
+
+Everything on this page is marked:
+
+- **observed** — legible in the photographs in [`media/bms/`](../../media/bms/) and
+  [`media/battery/`](../../media/battery/); anyone can check it against the same images
+- **inferred** — deduced from convention or context, not directly evidenced
+- **TODO** — not yet established
+
+Nothing here has been confirmed with a meter or a logic analyser yet.
+
+## Board identification
+
+| Property | Value | Status |
+| --- | --- | --- |
+| Silkscreen ID | `G40N-1-U08` | observed |
+| Date code | `2025-09-26` | observed |
+| Form factor | Long, narrow PCB spanning the pack; sits on top of the cells in the deck bay | observed |
+| Main IC | `IC1`, QFP package, markings not legible in photos | observed |
+| Power devices | Bank of MOSFETs across the lower half of the board | observed |
+| Bulk capacitors | Marked `3M2250 105°C`; smaller devices marked `3M2601` | observed |
+| Inductor | Marked `470` | observed |
+| Manufacturer | — | TODO |
+
+![The BMS in place on top of the pack, board flipped and battery bay cover removed](../../media/battery/bay-open-03.jpg)
+
+> **TODO** — the one photograph that would make this page genuinely useful to another
+> owner: `IC1` shot square-on, in focus, with enough light to read the part marking. A
+> generic analog-front-end number (BQ769xx, SH367xx, or similar) unlocks a public datasheet
+> and turns most of the TODOs below into citations. The
+> [existing macro shot](../../media/bms/bms-detail-ic1.jpg) gets close but the chip face is
+> too dark to read.
+
+> **TODO** — the underside of the board has never been photographed. Worth doing at the
+> next teardown.
+
+## Terminals
+
+Standard BMS nomenclature, all legible on the silkscreen:
+
+| Label | Meaning | Status |
+| --- | --- | --- |
+| `B+` / `B-` | Battery side — connects to the cell stack | observed |
+| `P+` / `P-` | Pack side — the load output, to the ESC | observed |
+| `CH+` / `CH-` | Charge port, switched separately from the discharge path | observed |
+
+A separate charge path (`CH±` distinct from `P±`) is worth noting: it means charge and
+discharge MOSFETs are independently controlled, so the BMS can cut charging while still
+allowing discharge, or the reverse. That is the mechanism behind most "it won't charge but
+it still runs" faults — **inferred** from the terminal layout, not yet confirmed.
+
+## Cell taps
+
+Silkscreen labels of the form `nP` run along one edge of the board. `1P` through `7P` have
+been read across the various photos, but no single photo shows the full run, so **the total
+count is not established**.
+
+> **TODO** — count the tap pads on the physical board and record the number. This is the
+> highest-value single fact still missing from the repo: it fixes the pack's series count,
+> which in turn fixes nominal voltage, per-cell cutoffs, and what a "normal" balance spread
+> looks like. It is a five-second read with the board in hand and cannot be settled from
+> the existing photographs.
+
+> **TODO** — map tap label → physical cell group, and identify pin 1 of the balance
+> connector against a permanent feature of the board. Reversing a balance connector
+> destroys BMSs, so this needs to be unambiguous, not "left to right".
+
+## Connectors
+
+| Connector | Wires | Function | Status |
+| --- | --- | --- | --- |
+| White JST-style, ~6-way | 6× white ribbon | Cell sense / balance taps | inferred |
+| White JST-style, small | Red, yellow, blue, purple, black | Comms and/or power to the ESC | inferred |
+| 2-way to daughterboard | Black sheathed pair + signal | Status LED board | observed |
+| Main leads | Heavy red and black, bullet/XT-style | `B±` and `P±` | observed |
+
+![Connector detail on the BMS, board still on the pack](../../media/bms/bms-on-pack-02.jpg)
+
+> **TODO** — confirm each connector's function by continuity rather than by wire colour,
+> and record the part numbers (JST PH/XH/SH pitch) so replacements can be sourced.
+
+## Status LED board
+
+A small daughterboard on a short loom carries the status LEDs — the ring that shows boot
+mode during the [pairing procedure](../pairing.md). It is visibly lit amber in the
+teardown photos with the pack connected, so it is powered directly from the BMS rather
+than from the ESC.
+
+![Status LED daughterboard, lit, with the battery bay open](../../media/battery/bay-open-01.jpg)
+
+> **TODO** — decode the LED patterns: which colour and sequence corresponds to which state
+> or fault. This connects directly to the light patterns documented in
+> [pairing.md](../pairing.md), which were worked out from the outside; the LED board is the
+> same information from the inside.
+
+## Pack construction
+
+| Property | Value | Status |
+| --- | --- | --- |
+| Outer wrap | Red PVC heat shrink | observed |
+| Insulation | Green fish paper at the terminal end; yellow Kapton elsewhere | observed |
+| Structure | Black moulded plastic cell holders / end caps | observed |
+| Cell chemistry, format, model | — | TODO |
+| Series × parallel configuration | — | TODO — see the tap-count note above |
+| Capacity (Ah / Wh) | — | TODO |
+
+## Protection thresholds
+
+> **TODO** — measured or read out, and say which:
+> - Overvoltage and undervoltage cutoffs per cell, with release thresholds
+> - Overcurrent (discharge) threshold and delay
+> - Short-circuit threshold
+> - Charge and discharge temperature limits
+> - Whether balancing is passive or active, when it starts, and at what current
+
+## Communication interface
+
+> **TODO** — the interesting part, and entirely unexplored:
+> - Physical layer to the ESC — UART / I²C / SMBus / one-wire, and at what levels
+> - How it was probed (instrument make and model)
+> - Frame format: header, length, command, payload, checksum
+> - Known commands and responses, with example captures as hex
+> - What the BMS exposes: per-cell voltages, pack current, temperatures, state of charge,
+>   cycle count, fault flags
+>
+> Cross-check against the [telemetry fields](../protocol/README.md#telemetry) once those are
+> decoded — whatever the app displays about the pack has to originate here, so each side
+> constrains the other.
+
+## Fault behaviour
+
+> **TODO** — what the BMS does when unhappy, since that is what an owner actually meets:
+> - Which faults latch and which self-clear
+> - How a latched fault is cleared — charger connection, load removal, a specific sequence?
+> - What the status LEDs do for each
+> - Which fault the pack was throwing after the crash, and what cleared it
+
+## Repair and coating notes
+
+The board was subsequently coated — see
+[battery waterproofing](../repairs/battery-waterproofing.md), where the photographs and the
+open questions about masking and vent paths live.
+
+> **TODO** — any damage found on the BMS itself after the crash, and anything replaced,
+> bypassed, or modified.
