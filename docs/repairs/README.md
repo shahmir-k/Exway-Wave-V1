@@ -3,14 +3,15 @@
 This board has been through **two separate incidents**, and it matters that they are not
 run together:
 
-1. **It was run over by a car** — a Camry. That damaged the trucks: both axles bent, the
-   front badly. See [the car incident](car-incident.md).
-2. **Water got into the battery** through a loose case seal, and corroded the BMS. That is
-   a different fault with a different cause, and it is what
-   [the battery work](battery-repair.md) is about. No cells were ever replaced.
+1. **Water got into the battery** through a loose case seal, on the morning of Sunday
+   23 August 2026, and corroded the BMS. No cells were ever replaced — see
+   [the battery work](battery-repair.md).
+2. **It was run over by a car** — a Camry, at 22:50 on Monday 24 August, a day and a half
+   later. That bent both axles, the front badly. See [the car incident](car-incident.md).
 
-The waterproofing that follows is a response to the second, not the first. Nothing in the
-logs connects them, so this repo does not either.
+The order matters: the water came first, and the board was **already apart for that repair**
+when the car hit it. The waterproofing that follows is a response to the water, not the
+car. Nothing connects the two faults, so this repo does not either.
 
 ## Read this first
 

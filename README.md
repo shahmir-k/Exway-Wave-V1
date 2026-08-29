@@ -8,7 +8,9 @@ that points owners to that app points at a dead link, and parts of Exway's backe
 longer answer at all. Everything here is an attempt to make sure that a board which still
 works fine doesn't become unusable because the software around it evaporated.
 
-This board has also been run over by a car, and separately had water get into the battery,
+This board had water get into the battery one Sunday morning, and was run over by a car the
+following night while still apart for that repair — two unrelated faults a day and a half
+apart —
 so a fair amount of what's here is teardown knowledge that isn't written down anywhere else
 — including where Exway's factory conformal coating stops, which is exactly where this
 pack corroded.

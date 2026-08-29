@@ -75,20 +75,28 @@ thing about it.
 | Date | Event | Status |
 | --- | --- | --- |
 | 3 June 2026 | Board bought used | established elsewhere in the repo |
-| 23 August 2026 | Ridden and photographed, in the wet | established elsewhere in the repo |
-| **between 23 and 24 August 2026** | **The incident** | **inferred** — see below |
-| 24 August 2026, evening | BMS out of the board and on the bench | established elsewhere in the repo |
-| 24 August 2026, 23:18 | The unidentified photograph below was taken | established elsewhere in the repo |
+| **Sunday 23 August 2026, morning** | Water gets into the battery case. Photographed in the wet at 09:38 | reported |
+| Monday 24 August 2026, 19:44–19:56 | BMS out of the board and on the bench — the *water* teardown, already under way | established from photo timestamps |
+| **Monday 24 August 2026, 22:50** | **The board is run over by a car** | **reported** |
+| Monday 24 August 2026, 23:18:50 | [Photographed at the scene](#photos), 28 minutes later | established from photo timestamp |
 | 27 August 2026 | Battery bay open, board powered, status LEDs lit | established elsewhere in the repo |
 | 28 August 2026 | Conformal coating applied to the BMS | established elsewhere in the repo |
 
-The incident date is **inferred**, not reported: the board was ridden and photographed on
-23 August, and by the evening of 24 August the BMS was out of it and on a bench. The
-assessment log itself carries no date at all.
+The incident date and time are **reported by the owner**: 22:50 on Monday 24 August 2026.
+
+Two things follow that are easy to miss, and that the earlier drafts of this page got
+backwards. **The water damage came first** — Sunday morning, a day and a half earlier — and
+it is a completely separate fault, covered in [battery repair](battery-repair.md). And the
+board was **already in pieces for that repair** when the car hit it: the BMS was
+photographed on the bench at 19:44 that same Monday evening, three hours before.
+
+> **TODO** — the obvious gap that creates: how was the board in a position to be run over
+> at 22:50 when its BMS was on a bench at 19:44? Reassembled and ridden, or run over while
+> parked, carried, or set down? The sequence is the one part of the narrative still missing.
 
 ![The board as acquired on 3 June 2026 — the undamaged baseline, before any of this](../../media/board/board-as-acquired-01.jpg)
 
-![Ridden on 23 August 2026, the day before the incident window, visibly wet](../../media/rides/wet-ride-01.jpg)
+![Sunday 23 August 2026, 09:41 — the board visibly wet on the morning the water got into the battery case](../../media/rides/wet-ride-01.jpg)
 
 ## Immediate state
 
@@ -255,11 +263,18 @@ it themselves:
 at the teardown, three or four days later. That is a fact about this writeup rather than a
 gap to leave a reader guessing about, and it is why so much of the page above is TODO.
 
-One image from the night of 24 August 2026, at 23:18, has never been identified. **The
-assessment log does not identify it** — the log contains no image descriptions at all, and
-nothing in it corresponds to a kerb or grass:
+The only photograph from the scene was taken at **23:18:50 on Monday 24 August 2026 — 28
+minutes after the collision**. It is a flash exposure at night, which is why it reads as
+daylight at first glance.
 
-![Unidentified — a kerb edge, grass, and part of the board or a wheel, photographed at 23:18 on 24 August 2026](../../media/incident/unidentified-01.jpg)
+![The scene at 23:18 on 24 August 2026: the board's deck and one orange Cloudwheel on a pavement beside a grass verge](../../media/incident/scene-2318.jpg)
+
+Visible: a grass verge, a concrete pavement, the deck, and one orange Cloudwheel. The blue
+cylindrical object at the bottom of the frame is unidentified.
+
+> **TODO** — say what this photograph was actually taken to record. It is the only image
+> from the scene, and right now it documents *location* rather than *damage*: none of the
+> bent-axle evidence described below is visible in it. Also identify the blue object.
 
 > **TODO** — caption this or delete it. It is the only image in the repo that could be from
 > the scene, and it is the only one that could pin down the incident location. The owner is

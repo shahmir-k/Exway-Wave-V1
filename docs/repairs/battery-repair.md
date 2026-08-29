@@ -40,7 +40,8 @@ the entire record.
 The [repairs index](README.md) frames this directory around the board being run over by a
 car. **The troubleshooting log contains no mention of a car, a crash, an impact, or
 deformation of anything.** The fault it documents is water intrusion through a loose
-battery-case seal, first noticed the day after [a ride in the wet on 23 August
+battery-case seal on the **morning of Sunday 23 August 2026**, [photographed in the wet
+that morning
 2026](../../media/rides/wet-ride-01.jpg).
 
 That does not mean the two are unrelated — a crush event is an obvious way for a case seal

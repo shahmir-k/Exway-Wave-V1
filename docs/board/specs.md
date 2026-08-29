@@ -78,9 +78,10 @@ so a reader can tell what is true of all Waves and what is true of this one.
 | Date | Work | Notes |
 | --- | --- | --- |
 | 2026-06-03 | Acquired used | Riot belt drivetrain, 105 mm Cloudwheels |
-| 2026-08-23 | Ridden in the wet | [Photographed](../../media/rides/wet-ride-01.jpg) |
-| 2026-08-23/24 | **Run over by a car** (Camry) | Both axles bent, front badly — [details](../repairs/car-incident.md). Exact date not established |
-| 2026-08-24 | Water found in the battery case; first BMS cleaning | Loose case seal — [details](../repairs/battery-repair.md) |
+| 2026-08-23 (Sun), morning | **Water enters the battery case** via a loose seal | [Photographed wet at 09:41](../../media/rides/wet-ride-01.jpg) — [details](../repairs/battery-repair.md) |
+| 2026-08-24 (Mon), 19:44 | BMS out on the bench for the water fault | [Photographed](../../media/bms/bms-on-pack-01.jpg) |
+| 2026-08-24 (Mon), 22:50 | **Run over by a car** (Camry) | Both axles bent, front badly — [details](../repairs/car-incident.md) |
+| 2026-08-24 (Mon), 23:18 | Scene photographed | [Image](../../media/incident/scene-2318.jpg) |
 | 2026-08-27 | Pack recovered | [Bay open, powered](../../media/battery/bay-open-01.jpg) |
 | 2026-08-28 | BMS recoated with MG Chemicals 422C | [Details](../repairs/battery-waterproofing.md) |
 

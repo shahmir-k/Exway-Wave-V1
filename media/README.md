@@ -34,8 +34,8 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 ### `rides/` — context
 | File | What it shows |
 | --- | --- |
-| `bike-path-01.jpg`, `-02.jpg` | The board on a bike path, 23 August 2026 |
-| `wet-ride-01.jpg`, `-02.jpg` | Same day, board visibly wet — relevant to the waterproofing work |
+| `bike-path-01.jpg`, `-02.jpg` | The board on a bike path, Sunday 23 August 2026, 09:38 |
+| `wet-ride-01.jpg`, `-02.jpg` | 09:41 the same morning, board visibly wet. **This is the morning water got into the battery case** — not incidental context |
 
 ### `battery/` — bay open
 | File | What it shows |
@@ -56,7 +56,7 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 ### `incident/`
 | File | What it shows |
 | --- | --- |
-| `unidentified-01.jpg` | Unidentified, 24 August 2026, late evening. Kerb, grass, and part of the board or a wheel. [Needs a caption or deletion](../docs/repairs/car-incident.md#photos) |
+| `scene-2318.jpg` | **The only photograph from the scene.** 23:18:50 on Monday 24 August 2026 — 28 minutes after the board was run over. Night flash exposure, which is why it reads as daylight. Deck and one Cloudwheel on a pavement beside a grass verge. [Context](../docs/repairs/car-incident.md#photos) |
 
 ## Conventions
 
@@ -78,7 +78,10 @@ In priority order:
    rather than inferred — this fixes the pack's series count.
 4. **The balance connector with pin 1 identifiable** against a permanent board feature.
 5. **Pack cell layout before disassembly** — arrangement and nickel routing.
-6. **Crash damage**, if any images survive at all.
+6. **Crash damage.** The one scene photograph records location, not damage — none of the
+   bent-axle evidence is visible in it. Photographs of the bent axles, ideally against a
+   straightedge, would be the single most useful addition to
+   [the incident page](../docs/repairs/car-incident.md).
 7. **Waterproofing process shots** — seams, glands, and whatever was decided about a vent path.
 
 Items 1–4 can all be captured in a single session with the board in hand. Nothing in the
