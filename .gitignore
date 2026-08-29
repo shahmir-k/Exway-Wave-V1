@@ -1,9 +1,5 @@
-# Unprocessed camera originals. 92 MB of 4000x3000 JPEGs; the processed,
-# correctly-oriented copies live in media/ and are what the docs reference.
-# NOT BACKED UP BY GIT — keep a copy elsewhere. See media/README.md.
-photos/
-
-# Binaries under archive/ are intentionally committed. See archive/README.md.
+# Nothing here is excluded on size grounds: the camera originals in photos/ and the
+# APKs in archive/ are both deliberately tracked. See media/README.md and archive/README.md.
 
 .DS_Store
 *.log

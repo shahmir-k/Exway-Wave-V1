@@ -53,7 +53,7 @@ ExSkate, which only supports R3 remotes and won't talk to this board.
 | [BMS](docs/bms/README.md) | Battery management board — identity, terminals, connectors | Partial |
 | [Repairs](docs/repairs/README.md) | Crash damage, pack rebuild, waterproofing | Scaffold |
 
-The BMS is a `G40N-1-U08`, date-coded `2025-09-26` — a part number that returns no results
+The BMS is a `GW0N-1-V08`, date-coded `2025/09/26` — a part number that returns no results
 anywhere on the open web, which is much of the reason these notes exist.
 
 ### [media/](media/README.md) — images

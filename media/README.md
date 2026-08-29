@@ -2,16 +2,25 @@
 
 Images referenced by the documentation.
 
-All images here are **processed copies**: rotated upright, downscaled to 2000 px on the
-long edge, and renamed to describe their subject. The originals came off the phone as
-4000 × 3000 JPEGs with the subject lying sideways in the frame and **no EXIF orientation
-tag**, so they needed a real pixel rotation rather than a metadata fix — anything that
-reads EXIF, GitHub included, would have shown them on their side.
+All images here are **processed copies**: downscaled to 2000 px on the long edge and renamed
+to describe their subject. The **unmodified camera originals are tracked in `photos/`** at
+the repo root — 92 MB of them — so nothing depends on this directory. `ORIGINALS.sha256`
+records a checksum for every original as committed; verify with:
 
-The unprocessed originals are in `photos/` at the repo root, which is **git-ignored**: 92 MB
-of full-resolution files against 19 MB of processed ones, in a repo that is already large.
-Keep a backup of `photos/` somewhere other than this working copy — it is not in version
-control.
+```sh
+cd photos && shasum -a 256 -c ../media/ORIGINALS.sha256
+```
+
+### A note on orientation
+
+The originals are 4000 × 3000 landscape buffers carrying **EXIF orientation 6** (rotate 90°
+CW on display), which is why they look upright in Finder and on a phone. The copies here
+have that rotation **baked into the pixels** and the orientation tag normalised to `1`, so
+they are 1500 × 2000 portrait buffers that display upright in every renderer, including any
+that ignores EXIF.
+
+Do not "fix" these by rotating them again. If you re-derive this directory from `photos/`,
+rotate 90° CW *and* reset the tag, or you will get a double rotation.
 
 ## Inventory
 
@@ -76,7 +85,7 @@ Items 1–4 can all be captured in a single session with the board in hand. Noth
 repo blocks on them; the documents reference them where they'd help and read correctly
 without them.
 
-## A note before this repo goes public
+## Before this repo goes public
 
 Some of these images carry more than the board. `board-as-acquired-*.jpg` shows a home
 interior; `rides/*` shows an identifiable stretch of path and personal belongings; the

@@ -13,19 +13,21 @@ than trusting it — and because none of it is documented by Exway anywhere.
 
 Everything on this page is marked:
 
+- **confirmed** — read directly off the physical board
 - **observed** — legible in the photographs in [`media/bms/`](../../media/bms/) and
   [`media/battery/`](../../media/battery/); anyone can check it against the same images
 - **inferred** — deduced from convention or context, not directly evidenced
 - **TODO** — not yet established
 
-Nothing here has been confirmed with a meter or a logic analyser yet.
+Nothing here has been confirmed with a meter or a logic analyser yet — "confirmed" above
+means someone read it off the board, not that it was electrically verified.
 
 ## Board identification
 
 | Property | Value | Status |
 | --- | --- | --- |
-| Silkscreen ID | `G40N-1-U08` | observed |
-| Date code | `2025-09-26` | observed |
+| Silkscreen ID | `GW0N-1-V08` | **confirmed** — read off the physical board |
+| Date code | `2025/09/26` | **confirmed** — read off the physical board |
 | Form factor | Long, narrow PCB spanning the pack; sits on top of the cells in the deck bay | observed |
 | Main IC | `IC1`, QFP package, markings not legible in photos | observed |
 | Power devices | Bank of MOSFETs across the lower half of the board | observed |
