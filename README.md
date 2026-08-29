@@ -6,9 +6,25 @@ my owner log of the Exway Wave V1
 Bought the board used on Wednesday June 3rd, 2026. It came with the riot belt drivetrain. As well as the 105mm orange exway cloudwheels. 
 
 
+## The app
+
+The Wave V1 needs the **original Exway app** (`com.exway.app`). It is not the app you get
+by searching the Play Store today — that one is **ExSkate**, which only supports R3 remotes
+and third-generation hardware. Exway delisted the old app, so there is no store to get it
+from any more.
+
+Every version of it is archived in this repo: **[archive/](archive/)** — start with
+[1.8.1](archive/android/Exwayboard_1.8.1_vc38.apk), the final release. See
+[archive/README.md](archive/README.md) for install steps, checksums, and the mirror links
+the files came from.
+
+On iOS the app is [still on the App Store](https://apps.apple.com/us/app/exwayboard-a-smarter-e-board/id1321723873)
+as "Exwayboard, a smarter E-board".
+
 ## Pairing with Android
 
-To get this board to pair with android you cannot use the Exway app available in the playstore. You must go to a website like APKPure or similar and get the old "Exway Skateboard" app. 
+Install the archived app first (see above) — the current Play Store app will not pair with
+this board.
 
 
 Pairing on android is a little finicky. For each connection attempt you have to ensure that you have power cycled the board and restarted the app. 

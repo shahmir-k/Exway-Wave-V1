@@ -1,0 +1,4 @@
+# Binaries in archive/ are intentionally committed (see archive/README.md).
+# Keep them out of any accidental LFS/ignore rules.
+
+.DS_Store
