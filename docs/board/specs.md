@@ -31,7 +31,7 @@ so a reader can tell what is true of all Waves and what is true of this one.
 | Motor / ESC supplier | **Hobbywing** — "Powered By Hobbywing" is printed on the motor pod | observed in photo |
 | Drive belt | **Continental Synchrobelt** | observed in photo |
 | Regulatory markings | CE, FC, UN38.3 on the deck underside | observed in photo |
-| Battery capacity | Stock Wave shipped as either **180 Wh** or **99 Wh** — which one this is, is unrecorded | TODO |
+| Battery capacity | Stock Wave shipped as either **180 Wh** or **99 Wh**. **Which one is in this board is unrecorded** — and this is not merely a generic gap: the owner has at least three Wave packs, two of them described as 99 Wh and working, so "the Wave pack" is ambiguous here in a way it isn't for most owners | TODO |
 | Motor spec (kV, power) | | TODO |
 | ESC model | | TODO |
 | Deck | | TODO |
@@ -78,6 +78,11 @@ so a reader can tell what is true of all Waves and what is true of this one.
 | Date | Work | Notes |
 | --- | --- | --- |
 | 2026-06-03 | Acquired used | Riot belt drivetrain, 105 mm Cloudwheels |
+| 2026-08-23 | Ridden in the wet | [Photographed](../../media/rides/wet-ride-01.jpg) |
+| 2026-08-23/24 | **Run over by a car** (Camry) | Both axles bent, front badly — [details](../repairs/car-incident.md). Exact date not established |
+| 2026-08-24 | Water found in the battery case; first BMS cleaning | Loose case seal — [details](../repairs/battery-repair.md) |
+| 2026-08-27 | Pack recovered | [Bay open, powered](../../media/battery/bay-open-01.jpg) |
+| 2026-08-28 | BMS recoated with MG Chemicals 422C | [Details](../repairs/battery-waterproofing.md) |
 
 > **TODO** — backfill the crash, the pack rebuild, and the waterproofing passes with real
 > dates.

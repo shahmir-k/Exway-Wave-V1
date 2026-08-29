@@ -2,77 +2,276 @@
 
 > Safety context for everything that follows: [read this first](README.md#read-this-first).
 
-The Wave was run over by a car. This is what happened and what it did to the board — the
-baseline the rest of the repair documents build on.
+The Wave was run over by a car. This page is the baseline the rest of the repair documents
+build on: what is actually known about the event, what it did to the board, and what is
+still open.
+
+It is a short page, and deliberately so. **The contemporaneous record of the incident is
+thin.** No damage photographs are known to exist, no measurements were written down at the
+time, and the only surviving written account is a long assessment conversation the owner
+had with ChatGPT while working out whether the board was safe to ride. That conversation is
+about the trucks almost from end to end. Everything else — pack, ESC, motor, lights — it
+never touches.
+
+## Where the facts on this page come from
+
+The account below is reconstructed from that assessment log. It is a flattened transcript
+with no speaker labels and only approximate ordering, so two rules were applied while
+writing this page:
+
+1. **Only the owner's own statements are treated as facts about this board.** The
+   assistant's explanations, load estimates, probability figures and recommendations are
+   not evidence, and are not repeated here as though they were. Where the owner clearly
+   acted on advice, that is recorded as a decision taken, not as instruction.
+2. **Where it is unclear who said something, it is not asserted.** It is either left out or
+   listed as an open question.
+
+The log also contains a large amount of web search material the assistant pulled in —
+Exway product pages, aluminium datasheets, and crash anecdotes about other boards from
+Reddit and esk8 forums. **None of that is evidence about this board** and none of it is
+reproduced here.
+
+### Evidence markers
+
+Same convention as [the BMS notes](../bms/README.md#evidence-status), with one addition:
+
+- **confirmed** — read or measured off the physical board
+- **observed** — legible in a photograph in [`media/`](../../media/)
+- **reported** — stated by the owner in the assessment log, in their own words; not
+  independently verified and not backed by a photograph
+- **inferred** — deduced from context, not directly evidenced
+- **TODO** — not established
+
+Nothing on this page is **confirmed** or **observed**. That is the single most important
+thing about it.
 
 ## What happened
 
-> **TODO** — the narrative:
-> - Date it happened
-> - Circumstances — where the board was, how it ended up under a car, vehicle type and
->   roughly what weight went over it
-> - Which part of the board took the load (deck, battery enclosure, ESC bay, trucks, wheels)
-> - Whether it was rolled over once or repeatedly, and whether it was dragged
+| Fact | Status |
+| --- | --- |
+| The board was run over by a car | **reported** |
+| The vehicle was a Toyota Camry | **reported** — the owner names it as a Camry throughout |
+| The deck did not break | **reported** — the owner's question was *"why didn't the deck break when it got ran over?"*, so no fracture, but no inspection method was described |
+| Date and time | TODO |
+| Location, and how the board came to be under the vehicle | TODO |
+| Whether the owner was riding it, near it, or elsewhere | TODO |
+| Board orientation — wheels-down, wheels-up, or on edge | TODO |
+| Where the tyre crossed the board | TODO |
+| One pass or more, and whether it was dragged | TODO |
+
+> **TODO** — pin down the date of the incident. It is not in the log, and it is the anchor
+> the whole repo's timeline hangs off. See the timeline below for the range it can
+> currently be narrowed to.
+
+> **TODO** — record where the tyre crossed the board, relative to the front truck, the
+> battery bay and the rear drivetrain. This is the highest-value missing fact on the page.
+> The assistant asked for it twice and never got an answer, and without it the damage
+> pattern cannot be interpreted: a tyre that crossed the front wheels explains a bent front
+> axle and says nothing about the pack, whereas a tyre that crossed the battery bay means
+> the opposite. The owner still knows this; nobody else ever will.
+
+### Timeline
+
+| Date | Event | Status |
+| --- | --- | --- |
+| 3 June 2026 | Board bought used | established elsewhere in the repo |
+| 23 August 2026 | Ridden and photographed, in the wet | established elsewhere in the repo |
+| **between 23 and 24 August 2026** | **The incident** | **inferred** — see below |
+| 24 August 2026, evening | BMS out of the board and on the bench | established elsewhere in the repo |
+| 24 August 2026, 23:18 | The unidentified photograph below was taken | established elsewhere in the repo |
+| 27 August 2026 | Battery bay open, board powered, status LEDs lit | established elsewhere in the repo |
+| 28 August 2026 | Conformal coating applied to the BMS | established elsewhere in the repo |
+
+The incident date is **inferred**, not reported: the board was ridden and photographed on
+23 August, and by the evening of 24 August the BMS was out of it and on a bench. The
+assessment log itself carries no date at all.
+
+![The board as acquired on 3 June 2026 — the undamaged baseline, before any of this](../../media/board/board-as-acquired-01.jpg)
+
+![Ridden on 23 August 2026, the day before the incident window, visibly wet](../../media/rides/wet-ride-01.jpg)
 
 ## Immediate state
 
-> **TODO** — what the board did in the first minutes and hours:
-> - Did it still power on? Did the lights behave normally?
-> - Any smell, heat, swelling, or venting from the pack — and how soon it was checked
-> - Was it left to sit, and where — this matters for anyone reading who is mid-incident
-> - Pack voltage at rest, measured as soon as possible, and again after some hours
+**Nothing is recorded.** The log opens well after the event, with the board already in
+hand and the owner asking whether it could plausibly have survived.
+
+That absence is itself worth stating plainly, because it is what a reader arriving here
+mid-incident most wants:
+
+- Whether the board powered on afterwards — not recorded
+- Whether the lights behaved normally — not recorded
+- Any smell, heat, swelling or venting from the pack — not recorded
+- Pack voltage at rest, then and later — not recorded
+- Where the board was left to sit, and for how long — not recorded
+
+One weak inference is available. Early in the log the owner asks whether the board is
+*"more likely completely fine or damaged"*, and separately why the deck did not break. Both
+questions only make sense if the board looked broadly intact when it was picked up. That is
+**inferred** from the framing of the questions, and it is not a substitute for any of the
+observations above.
+
+> **TODO** — write down whatever is still remembered of the first hour: did it power on,
+> did the lights come up normally, was there any heat or smell from the pack, and what was
+> the resting pack voltage the first time it was measured. Approximate recollection,
+> clearly labelled as recollection, is worth more here than a blank.
 
 ## Damage assessment
 
-Record each subsystem separately — the useful thing for a reader is knowing what survived
-a crush event, not just what broke.
+What survived a crush event is more useful to a reader than what broke, so each subsystem
+is listed separately — including the ones nothing is known about.
 
-| Subsystem | Damage | Still functional? |
-| --- | --- | --- |
-| Deck | | |
-| Battery enclosure | | |
-| Cells | | |
-| BMS | | |
-| ESC | | |
-| Motor / drivetrain | | |
-| Trucks / baseplate | | |
-| Wheels | | |
-| Remote receiver | | |
-| Lights | | |
+The **Basis** column says how the conclusion was reached. "Looked fine", "measured fine"
+and "was taken apart and found fine" are three different claims, and only the last two are
+worth much.
 
-> **TODO** — fill the table above, and note how each conclusion was reached (visual,
-> multimeter, powered test, teardown). "Looked fine" and "measured fine" are different
-> claims and readers need to know which one they're getting.
+| Subsystem | Damage | Still functional? | Basis |
+| --- | --- | --- | --- |
+| Deck | No fracture. Nothing recorded about cracks, stress whitening, delamination, or the truck mounting holes | Not recorded | Visual, in place — method not described. **reported** |
+| Battery enclosure | — | — | TODO — never inspected in the log |
+| Cells | — | — | TODO — see [battery repair](battery-repair.md) |
+| BMS | — | — | TODO — the log never touches it |
+| ESC | — | — | TODO |
+| Motor / drivetrain | — | — | TODO |
+| Front truck | Steel axle bent where it enters the hanger; roughly **3 mm out of position**; obvious whitening and fretting at the axle–hanger interface | No — treated as failed | Removed from the board and inspected off it. **reported** |
+| Rear truck | Axle bent in the same way, less severely | Not recorded | Inspection method not described. **reported** |
+| Baseplates / kingpins / mounting bolts | — | — | TODO |
+| Wheels / bearings | — | — | TODO |
+| Remote receiver | — | — | TODO |
+| Lights | — | — | TODO |
 
-## Deformation and the decision to open the pack
+> **TODO** — the deck row needs a real inspection, not a glance: the four truck mounting
+> holes on each end checked for elongation and for cracks radiating out of them, the
+> fibreglass checked for stress whitening, and the laminate checked for delamination at the
+> edges. Any of those would change the conclusion from "did not break" to something useful.
 
-> **TODO** — the specific thing that decided it:
-> - Was the enclosure deformed, and by how much — a measurement is worth more than "a lot"
-> - What made it clear the pack had to come apart rather than be left alone
-> - How long between the incident and the teardown
+> **TODO** — the battery enclosure row is answerable in about a minute and never was. Slide
+> the pack out, put it on a known-flat surface, and record whether it rocks, bows or
+> twists; then record whether it still slides into the rails and latches at the same
+> position as before. That is the cheapest crush-damage check on the whole board.
+
+> **TODO** — the ESC, motor, receiver and lights have never been assessed against the
+> incident at all. Even "powers up and drives normally, tested on <date>" would be a real
+> entry.
+
+## The trucks
+
+This is the only subsystem the log establishes anything about, and the way the assessment
+went is worth recording, because the first answer was wrong.
+
+The sequence, in the owner's own words:
+
+1. The front trucks looked bent while the rear looked fine — *"why do my front trucks look
+   bent but my rear ones seem fine"*.
+2. The owner then doubted the observation entirely — *"what if im just seeing things, what
+   if my front truck is actually not bent"*. At this stage the figure being discussed was
+   about **2 mm**, judged with the truck still on the board.
+3. The front truck came off. *"I have taken off my front truck and it is very obviously
+   bent."*
+4. The failure was located: *"steel axle is bent where it enters the hanger"*.
+5. Extent and condition: *"very obvious whitening/fretting around the interface. Its bent
+   like 3mm out of place."*
+6. The rear truck was then inspected too: *"the rear axle is also bent the same way but not
+   as severely"*.
+
+Two things follow from that sequence, and both are about method rather than about this
+board:
+
+- **On the board, the front truck could not be called either way.** Bushing preload, hanger
+  rotation and viewing angle all move an apparent 1–2 mm. It only became unambiguous once
+  the truck was off.
+- **The rear truck looked fine on the board and was not.** It was only caught because the
+  front one was removed first and made the point that assembled inspection was not enough.
+
+The figure changed from 2 mm to 3 mm between the on-board look and the off-board look. That
+is consistent with the on-board figure having been an underestimate, but it is not evidence
+of anything on its own, and **no measurement method or instrument is recorded for either
+number**.
+
+> **TODO** — re-measure both axles properly and record the method: wheels off, hanger off
+> the baseplate, straightedge or calipers across the two bare axle shafts, taken at a stated
+> distance from the hanger face and repeated with the hanger flipped. Record the numbers and
+> the tool. The 3 mm on this page is currently an eyeball figure and should be labelled as
+> one until it is replaced.
+
+> **TODO** — photograph both hangers off the board, straight-on and from above, and get a
+> macro of the whitening/fretting at the front axle–hanger interface. There is no image of
+> the damage anywhere in this repo, and this is the one piece of it that still physically
+> exists.
+
+For context on what actually bent: Exway's Trist trucks pair a forged and CNC-machined
+aluminium hanger with a steel axle, which is why the axle yields at the hanger face while
+the hanger itself does not. That is **unverified** — it comes from Exway product pages cited
+in the log, not from anything read off this board — and the corresponding part numbers
+belong in [the board specs](../board/specs.md), not here.
+
+## Decisions taken
+
+Only two things in the log are actions rather than discussion:
+
+- **The front truck was removed from the board and inspected off it**, after the on-board
+  assessment proved inconclusive. That resolved the question.
+- **The rear truck was then inspected as well**, rather than being assumed good because it
+  looked good.
+
+The advice the owner received was to replace both truck assemblies and not to attempt to
+straighten either one. **Whether that was done is not recorded anywhere in this repo.** It
+is advice received, not a fact about this board.
+
+> **TODO** — record what actually happened to the trucks: replaced or not, with what,
+> bought where, at what price, on what date. Then add the entry to the
+> [service history](../board/specs.md#service-history). If the bent trucks are still on the
+> board, that needs saying here explicitly and prominently, because it changes what this
+> page means for anyone reading it as a repair record.
 
 ## Repair or replace
 
-> **TODO** — the decision and its inputs:
-> - Cost of an Exway replacement pack at the time, and whether one was even still available
-> - What was salvageable
-> - Why repair won, and whether that still looks like the right call in hindsight
+Not recorded. The log contains no cost figures the owner quoted, no availability check they
+made, and no decision they reached — the price and stock information in it is all web search
+material the assistant pulled in, and none of it is attributable to this repair.
+
+> **TODO** — the inputs to the decision, as they actually were at the time: what a
+> replacement Exway pack cost and whether one could still be bought; what a front and rear
+> Trist assembly cost and whether they were in stock; what was judged salvageable; and why
+> repair won. The [battery repair](battery-repair.md) is the outcome of half that decision
+> and the reasoning behind it lives here.
+
+## What this page does not establish
+
+Collected in one place, because it is a long list and a reader should not have to assemble
+it themselves:
+
+- The date, time and location of the incident
+- How the board came to be under the vehicle, and whether anyone was hurt
+- The board's orientation and where the tyre crossed it
+- Anything at all about the board's behaviour in the minutes and hours afterwards
+- The condition of the pack, BMS, ESC, motor, receiver, lights, wheels or bearings as
+  assessed against the incident
+- Whether the trucks were replaced
+- Any measurement taken with a stated instrument
 
 ## Photos
 
-The photo record around the incident is thin. One image from the night of 24 August 2026
-has not been identified:
+**No photographs of the damage are known to exist.** The visual record in this repo starts
+at the teardown, three or four days later. That is a fact about this writeup rather than a
+gap to leave a reader guessing about, and it is why so much of the page above is TODO.
 
-![Unidentified — kerb edge, grass, and part of the board or a wheel](../../media/incident/unidentified-01.jpg)
+One image from the night of 24 August 2026, at 23:18, has never been identified. **The
+assessment log does not identify it** — the log contains no image descriptions at all, and
+nothing in it corresponds to a kerb or grass:
 
-> **TODO** — caption the above, or delete it. It is the only image in the set that might be
-> from the scene, and it is currently doing nothing for a reader.
+![Unidentified — a kerb edge, grass, and part of the board or a wheel, photographed at 23:18 on 24 August 2026](../../media/incident/unidentified-01.jpg)
 
-> **TODO** — establish whether any photographs of the damage itself exist. If they don't,
-> state that here plainly: the visual record starting at teardown is a fact about this
-> writeup that a reader should know, not a gap to leave them guessing about.
+> **TODO** — caption this or delete it. It is the only image in the repo that could be from
+> the scene, and it is the only one that could pin down the incident location. The owner is
+> the only person who can say what it is; failing that, say plainly that it is
+> unidentifiable and leave it as a dated artefact.
 
-Photographs that *do* exist and bracket the incident:
+> **TODO** — date [`media/board/drivetrain-belt.jpg`](../../media/board/drivetrain-belt.jpg).
+> It shows the rear hanger and kingpin bushing. If it was taken after the incident it is the
+> only existing image of a subsystem this page says was damaged; if before, it is a useful
+> baseline. Undated, it is neither.
+
+Photographs that do exist and bracket the incident:
 
 - [The board as acquired](../../media/board/board-as-acquired-01.jpg), 3 June 2026 — the
   undamaged baseline

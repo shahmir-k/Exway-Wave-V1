@@ -7,6 +7,12 @@ local copy of that app so the Wave stays usable regardless of what any store doe
 
 Archived on 2026-08-29.
 
+## Also here: firmware
+
+[`firmware/`](firmware/README.md) holds 17 Wave firmware images extracted from these APKs,
+2020–2022, including SE-02.01.12 — the last one Exway shipped. Exway's update server is
+gone, but the firmware was never only on the server.
+
 ## Which app do I actually need?
 
 | Remote generation | App | Status |

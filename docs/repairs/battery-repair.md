@@ -3,93 +3,267 @@
 > **This is the dangerous one.** Read the [safety context](README.md#read-this-first)
 > before anything else on this page.
 
-Rebuilding the Wave pack after impact damage.
+A pack that took water, moved through four distinct fault states over about four days, and
+then came back. No cells were replaced and the cell stack was never taken apart — the work
+was all on the BMS side.
+
+## Where this comes from, and what that limits
+
+This page is reconstructed from a single source: a long troubleshooting conversation the
+owner had with ChatGPT between roughly 24 and 28 August 2026. Nothing was written down at
+the time in any other form, and no photographs of the corrosion exist in the repo.
+
+Two consequences a reader should hold on to:
+
+- The **facts** below are the owner's own observations, as reported in that conversation.
+  Nobody else checked them, and most were reported hours or days after the fact.
+- That conversation also contains a large volume of generic advice, chip-identification
+  guesswork, and safety boilerplate. **None of that is evidence and almost none of it
+  appears here.** Where the owner acted on a suggestion, this page records what was done —
+  not what was recommended, and not the reasoning offered for it.
+
+### Evidence markers
+
+Same convention as [the BMS notes](../bms/README.md#evidence-status), with one addition:
+
+- **confirmed** — read directly off the physical board
+- **observed** — legible in the photographs under [`media/`](../../media/)
+- **reported** — stated by the owner in the troubleshooting log, not independently verified
+- **inferred** — deduced from context, not directly evidenced
+- **TODO** — not established
+
+Almost everything on this page is **reported**. Only one electrical measurement exists in
+the entire record.
+
+## This was not the crash repair
+
+The [repairs index](README.md) frames this directory around the board being run over by a
+car. **The troubleshooting log contains no mention of a car, a crash, an impact, or
+deformation of anything.** The fault it documents is water intrusion through a loose
+battery-case seal, first noticed the day after [a ride in the wet on 23 August
+2026](../../media/rides/wet-ride-01.jpg).
+
+That does not mean the two are unrelated — a crush event is an obvious way for a case seal
+to end up loose — but the connection is not made anywhere in the source, so it is not made
+here.
+
+> **TODO** — establish whether the loose battery-case seal was caused by the car incident
+> or predated it, and whether the pack described on this page is the same pack the
+> [car incident](car-incident.md) damaged. The owner had at least three Wave packs in
+> circulation at the time.
 
 ## Pack specification
 
-Establish what you are working on before opening anything.
+| Property | Value | Status |
+| --- | --- | --- |
+| Cell chemistry | — | TODO |
+| Cell format | — | TODO |
+| Configuration (S × P) | — | TODO — the BMS cell-tap count is [still uncounted](../bms/README.md#cell-taps) |
+| Nominal voltage | — | TODO |
+| Capacity (Ah / Wh) | — | TODO — the owner's *other two* Wave packs were described as 99 Wh; this one's rating was never stated |
+| Cell make and model | — | TODO |
 
-| Property | Value |
-| --- | --- |
-| Cell chemistry | |
-| Cell format | |
-| Configuration (S × P) | |
-| Nominal voltage | |
-| Capacity (Ah / Wh) | |
-| Cell make and model | |
-| Pack assembly | |
+The conversation proceeded throughout on the assumption that this is a 10-series pack at
+36 V nominal. **That figure came from a web search, not from the board**, and this repo has
+not confirmed a series count from either the cell taps or a measurement. Treat every
+per-cell number derived from it as unverified.
 
-> **TODO** — fill from the pack label and/or teardown. Cell make and model matters most:
-> it's what a reader needs to source matching replacements, and mixing cell models in a
-> pack is a common way to ruin a rebuild.
+> **TODO** — the pack's capacity rating, read off the pack label. The owner distinguished
+> this pack from "my other two 99 Wh batteries" without ever saying what this one is, so
+> the 180 Wh / 99 Wh question is genuinely open for *this* pack specifically.
 
-## Tools and consumables
+## The fault sequence
 
-> **TODO** — the actual list used, not a generic one. Include:
-> - Spot welder (make/model, and the energy setting that worked on this nickel)
-> - Nickel strip dimensions and whether pure nickel or nickel-plated steel
-> - Multimeter, and whether a cell tester / internal-resistance meter was used
-> - Insulation materials: fish paper, kapton, heat shrink — sizes
-> - Balance lead connector type and pinout
-> - Anything that turned out to be essential but wasn't obvious up front
+The single most useful thing in the record. Five distinct states, in order:
 
-## Assessment before rebuilding
+| # | State | Reported behaviour |
+| --- | --- | --- |
+| 1 | Original fault | The four battery LEDs chased continuously in a circle and would not stop, whatever was done |
+| 2 | After first cleaning | No battery LED at all. Charger connected, but the pack would not take charge |
+| 3 | After ~24 h drying | Charging in a loop: charger red → **one** of four LEDs on → a few seconds → LED goes completely dark and charger goes green → a few seconds → LED cold-boots, charger red → repeat |
+| 4 | Later the same day | Same loop, but **three** LEDs now came up in sequence instead of one before each shutdown |
+| 5 | After further cleaning and drying | "All functionality is back to normal" |
 
-The step that decides whether the repair is safe at all.
+All five are **reported**.
 
-> **TODO** — how each cell was judged:
-> - Resting voltage per cell, and the spread across the pack
-> - Whether internal resistance was measured, with what, and what the cutoff was
-> - Self-discharge test: how long cells were rested and what drift was considered
->   disqualifying — this is the test that catches crush damage, so the method matters
-> - Physical criteria for retiring a cell regardless of electrical results
-> - How many cells were replaced out of how many
+State 3 is worth reading carefully, because the owner was explicit about a detail that
+distinguishes two very different faults: the battery LED went **completely dark** at the
+same moment the charger went green, and then **cold-booted** on the next cycle. A charge
+MOSFET simply opening on a protection threshold would not take the indicator down with it.
 
-## Teardown
+![The status LED ring on its daughterboard, lit, with the battery bay open — this is the indicator whose behaviour defines every state in the table above](../../media/battery/bay-open-01.jpg)
 
-> **TODO** — the sequence, in enough detail to follow:
-> - Getting the enclosure open without shorting anything
-> - How the pack is held together and how it comes out
-> - Where the BMS sits and how it's connected — cross-reference [the BMS notes](../bms/README.md)
-> - Order of disconnection (balance leads vs. main leads — and why that order)
-> - What is easy to damage on the way in
+## Opening the pack
 
-## Cell replacement
+Little of the mechanical process was recorded. What is established:
 
-> **TODO** —
-> - How the old cells were removed without damaging surviving nickel or neighbours
-> - Where replacements were sourced, and how they were matched to the survivors
-> - Whether replacements were capacity-tested before installation
-> - Spot welding: settings, strip pattern, how weld quality was verified (pull test?)
-> - Insulation and re-taping
+- The battery case seal was **found loose** before the pack was opened; that is what
+  prompted opening it. **reported**
+- There was **standing water inside the enclosure**. **reported**
+- The **BMS PCB could not be separated from the cell stack.** The owner stated this
+  plainly, and it constrained everything afterwards: every cleaning operation on this page
+  was performed with the board still attached to a live cell stack. **reported**
 
-## BMS reconnection and first power-up
+> **TODO** — the actual teardown sequence: how the case opens, what holds the pack, how the
+> BMS is fixed to it, and *why* the board cannot be separated from the cells. That last one
+> is the load-bearing fact — it is the reason a wet-clean was never an option here, and the
+> next person reading this needs to know whether it is a design constraint or a
+> tooling problem.
 
-> **TODO** —
-> - Balance lead reconnection order, and how the pinout was confirmed before plugging in
->   (getting this wrong destroys BMSs — worth being explicit)
-> - What the BMS did on first connection
-> - Whether it needed any reset or wake procedure
+> **TODO** — where the water was actually sitting inside the enclosure, and where it got in.
+> "The seal was loose" is not yet a located leak path.
 
-## First charge
+## What the factory did and did not coat
 
-> **TODO** — the protocol used, which is the part a reader most needs:
-> - Where it was charged and what precautions were taken
-> - Charge current and whether it was reduced for the first cycle
-> - How balance was monitored, and what the final cell spread was
-> - How long the pack was watched, and for what
-> - What would have triggered aborting
+The most transferable finding on this page, and the one that explains the failure:
+
+> Most of the BMS board is covered in conformal coating. The places not coated are the
+> connector for the button and light daughterboard, and 9 MOSFETs.
+
+**reported.** Corrosion was found on **both** of those uncoated areas and nowhere else that
+was recorded. The pack failed exactly where the factory coating stopped.
+
+![Macro of the BMS component side — the MOSFET bank is the lower part of the board, and it is the area that was left uncoated from the factory](../../media/bms/bms-detail-ic1.jpg)
+
+![The daughterboard connector on the BMS, the other uncoated area where corrosion was found](../../media/bms/bms-on-pack-02.jpg)
+
+This is also the direct reason for the [waterproofing work](battery-waterproofing.md) that
+followed: the board was later coated in full, including the two areas Exway left bare.
+
+> **TODO** — count the MOSFETs on the physical board and confirm the figure of nine, and
+> record whether all nine sit in one bank or split between charge and discharge paths. The
+> BMS has [a separate switched charge path](../bms/README.md#terminals), so the split
+> matters.
+
+> **TODO** — photograph the uncoated regions and the coating boundary at the next teardown.
+> No image of the corrosion, before or after cleaning, exists anywhere in this repo.
+
+## Cleaning
+
+Two passes, in this order.
+
+**First pass — dry mechanical.** A clean toothbrush, dry, used to remove the visible
+corrosion products from the two uncoated areas. **reported.** The pack went from state 1 to
+state 2 across this pass — the indicator died entirely and charging stopped. Whether the
+brushing caused that or merely coincided with it is not established.
+
+**Second pass — solvent.** After a white film was found still present on the MOSFETs which
+"IPA is not cleaning properly", cleaning continued with **99% IPA**, followed by drying
+before any power was reconnected. **reported.**
+
+Two constraints shaped this, both worth stating because they are what a reader will hit too:
+
+- The board could not be de-energised, so **no water-based cleaning was possible** and the
+  volume of solvent had to stay small. The approach taken was to clean sparingly and let it
+  dry, rather than to flood the board.
+- The pack was **not left cycling on the charger as a way of drying it out**. It was
+  disconnected and left open to dry between attempts.
+
+> **TODO** — how long the board was actually left to dry between states 2, 3, 4 and 5, in
+> hours, and whether any airflow or desiccant was used. The record says "24 hours" once,
+> as a plan rather than as a log entry.
+
+> **TODO** — whether the white film on the MOSFETs was ever fully removed, or whether it
+> was still present when the board was recoated. If it was coated over, that is a
+> latent problem and this page should say so.
+
+## The one measurement
+
+**38 V**, **reported**.
+
+That is the entire electrical record. It was given in reply to a request for two figures —
+the raw cell stack at `B+`/`B−` and the protected output at `P+`/`P−` — and only one number
+came back, so **which terminal pair it belongs to is not established.** Everything
+afterwards proceeded as though it were the raw stack.
+
+Meter access was intermittent throughout; long stretches of the log are the owner reasoning
+about what to do *when* a meter was next available.
+
+> **TODO** — the resting voltage of each cell group, and the spread across the pack. This
+> was requested repeatedly and **never once measured**, at any point, in any state. It is
+> the single largest hole in this record: without it, the difference between "the BMS was
+> confused by contamination" and "one cell group was genuinely at its overvoltage limit"
+> was never settled, and the pack is back in service with that unresolved.
+
+> **TODO** — `B+`/`B−` and `P+`/`P−` measured as a pair, so the 38 V figure can be
+> attributed retrospectively.
+
+## What was ruled out, and how
+
+- **Discharge path — healthy.** The pack was installed on the board mid-fault and
+  everything worked normally. **reported.** This is what confined the fault to the charge
+  side.
+- **The pack reached full charge anyway.** Left connected through the state-3/4 cycling, it
+  eventually charged completely, one short burst at a time. **reported.** Worth being clear
+  that this is not evidence the cycling was benign — it only means each red interval was
+  putting energy in.
+- **The `470` inductor — not the fault.** A published teardown of another Wave BMS blames a
+  failed 47 µH inductor for the same symptom, and the owner checked theirs directly:
+  "it's not loose at all". **reported.** Note that the [inductor marked
+  `470`](../bms/README.md#board-identification) on this board was only inspected, never
+  measured.
+- **The BMS chip identity — unresolved.** A long stretch of the log is spent trying to name
+  the analog front end from photographs. It reached a shortlist and no further; the `IC1`
+  marking is [still unread](../bms/README.md). Nothing on this page depends on it.
+
+> **TODO** — the same-charger control test. The owner had two working Wave packs available
+> and the obvious test was to charge one with the same charger to clear or convict the
+> charger. **The log never records it being run.** It costs five minutes and would still be
+> worth doing.
+
+## The charge port daughterboard
+
+An open thread that never closed. **reported:**
+
+- The charging port has **three cables** running to a **small PCB glued to the casing**.
+- Those three wires are **not connected to power**.
+
+The board's function was never determined. Nothing was measured on it, and no photograph of
+it exists.
+
+> **TODO** — photograph both sides of the charge-port daughterboard and the mating socket,
+> count the contacts in the charge port itself, and trace where each of the three wires
+> goes. If it is a passive ID or thermistor network the charger interrogates, that is a
+> plausible charge-side fault mechanism that was raised and then dropped.
+
+## Things deliberately not done
+
+Recorded because they were live options at the time and a reader will consider them too:
+
+- **`B−` to `P−` was not shorted**, and the pack was **not force-charged across the raw
+  cell terminals**, despite both being proposed. Either bypasses the protection stage on a
+  pack whose switching circuitry was known to be corroded.
+- **No reset or wake pin on the BMS controller was touched.** Once the pack started waking
+  itself on charger insertion (state 3), a forced reset had nothing left to fix.
+- **The board was not recoated while the fault was still present.** Coating went on only
+  after state 5.
+
+## Outcome
+
+The pack recovered. In the owner's words: **"I have completely dried the board. All
+functionality is back to normal."** It was then coated twice with MG Chemicals 422C — see
+[battery waterproofing](battery-waterproofing.md) for the coating work and
+[`media/waterproofing/`](../../media/waterproofing/) for the photographs.
+
+The honest reading of that is: **the fault behaved exactly like contamination drying out.**
+It progressed monotonically toward normal — continuous fault animation, then dead, then
+booting for seconds, then booting further, then normal — across successive cleaning and
+drying passes, with no component replaced and no repair made to anything. Nothing was ever
+measured that would distinguish that from a marginal cell group that happened to settle.
 
 ## Validation
 
-> **TODO** — how the repair was confirmed good:
-> - Capacity check against the original rating
-> - Cell drift over the following days/weeks at rest
-> - Temperature behaviour under load
-> - Range achieved after the repair vs. before
-> - How long it has been in service since, and any issues
+> **TODO** — the whole section, and it matters more than usual because the repair was never
+> diagnosed, only survived:
+> - Cell-group spread at rest, now, weeks after the repair — the measurement that would
+>   retire the unresolved question above
+> - Whether the charge cycle has ever recurred, and under what conditions
+> - Range achieved after the repair against range before it
+> - Pack temperature under load and during a full charge
+> - How many charge cycles and how many kilometres it has done since 28 August 2026
 
-## What I would do differently
+## What would be done differently
 
-> **TODO** — the most valuable section for anyone attempting this. Mistakes, wasted money,
-> tools that should have been bought first, steps done in the wrong order.
+> **TODO** — the owner's own retrospective, which the source does not contain. At minimum,
+> whether having a meter on hand from the first hour would have shortened this from four
+> days to one, and whether the dry-brush-first order was the right one.

@@ -8,14 +8,17 @@ that points owners to that app points at a dead link, and parts of Exway's backe
 longer answer at all. Everything here is an attempt to make sure that a board which still
 works fine doesn't become unusable because the software around it evaporated.
 
-This board has also been run over by a car and rebuilt, so a fair amount of what's here is
-teardown knowledge that isn't written down anywhere else.
+This board has also been run over by a car, and separately had water get into the battery,
+so a fair amount of what's here is teardown knowledge that isn't written down anywhere else
+— including where Exway's factory conformal coating stops, which is exactly where this
+pack corroded.
 
 ## Start here
 
 | If you want to… | Go to |
 | --- | --- |
 | Get the app that actually works with this board | [The app archive](archive/README.md) |
+| Get Wave firmware now that Exway's server is dead | [The firmware archive](archive/firmware/README.md) |
 | Pair the board with an Android phone | [Pairing guide](docs/pairing.md) |
 | Understand how the board talks over Bluetooth | [BLE protocol](docs/protocol/README.md) |
 | Repair or waterproof a Wave | [Repairs](docs/repairs/README.md) |
@@ -40,6 +43,11 @@ key, so they're the genuine store binaries rather than mirror repacks.
 **The short version for a Wave owner in a hurry:** you need
 [1.8.1](archive/android/Exwayboard_1.8.1_vc38.apk). The app in the Play Store today is
 ExSkate, which only supports R3 remotes and won't talk to this board.
+
+[**archive/firmware/**](archive/firmware/README.md) holds 17 Wave firmware images, 2020 to
+2022, including SE-02.01.12 — the last one Exway shipped. Exway's update server is dead,
+but the firmware was never only on the server: it ships inside the app, and these were
+extracted from the twelve archived APKs.
 
 ### [docs/](docs/) — written here
 

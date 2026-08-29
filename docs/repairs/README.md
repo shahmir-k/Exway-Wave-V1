@@ -1,8 +1,16 @@
 # Repairs
 
-This board was run over by a car and rebuilt. These documents are the record of that —
-what the damage was, how the pack was repaired, what the BMS turned out to be doing, and
-how the board and battery were waterproofed afterwards.
+This board has been through **two separate incidents**, and it matters that they are not
+run together:
+
+1. **It was run over by a car** — a Camry. That damaged the trucks: both axles bent, the
+   front badly. See [the car incident](car-incident.md).
+2. **Water got into the battery** through a loose case seal, and corroded the BMS. That is
+   a different fault with a different cause, and it is what
+   [the battery work](battery-repair.md) is about. No cells were ever replaced.
+
+The waterproofing that follows is a response to the second, not the first. Nothing in the
+logs connects them, so this repo does not either.
 
 ## Read this first
 

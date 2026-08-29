@@ -27,9 +27,10 @@ means someone read it off the board, not that it was electrically verified.
 | Property | Value | Status |
 | --- | --- | --- |
 | Silkscreen ID | `GW0N-1-V08` | **confirmed** — read off the physical board |
+| Assembly | The PCB **cannot be separated from the cell stack** | reported |
 | Date code | `2025/09/26` | **confirmed** — read off the physical board |
 | Form factor | Long, narrow PCB spanning the pack; sits on top of the cells in the deck bay | observed |
-| Main IC | `IC1`, QFP package, markings not legible in photos | observed |
+| Main IC | `IC1`, **48-pin TQFP**, markings not legible in photos | observed |
 | Power devices | Bank of MOSFETs across the lower half of the board | observed |
 | Bulk capacitors | Marked `3M2250 105°C`; smaller devices marked `3M2601` | observed |
 | Inductor | Marked `470` | observed |
@@ -46,6 +47,24 @@ means someone read it off the board, not that it was electrically verified.
 
 > **TODO** — the underside of the board has never been photographed. Worth doing at the
 > next teardown.
+
+> **Transcription warning.** This marking was read as `GWON-1-U08` from photographs before
+> being corrected against the board. `O`/`0` and `U`/`V` are genuinely ambiguous in this
+> silkscreen font — if you are searching for this part, try the variants.
+
+## Factory conformal coating — and where it stops
+
+**Most of this board is conformal-coated from the factory. Two areas are not:**
+
+1. the button / status-LED daughterboard connector, and
+2. a bank of **nine MOSFETs**.
+
+Those two areas are exactly where corrosion was found after water entered the pack. That is
+a design-level observation that applies to every Wave, not just this one, and it is the
+whole justification for the [waterproofing work](../repairs/battery-waterproofing.md).
+
+Status: **reported** by the owner from the board in hand. See
+[battery repair](../repairs/battery-repair.md) for the full fault sequence.
 
 ## Terminals
 
@@ -86,6 +105,7 @@ count is not established**.
 | White JST-style, small | Red, yellow, blue, purple, black | Comms and/or power to the ESC | inferred |
 | 2-way to daughterboard | Black sheathed pair + signal | Status LED board | observed |
 | Main leads | Heavy red and black, bullet/XT-style | `B±` and `P±` | observed |
+| Charge port loom | 3 wires | Runs to a **small PCB glued to the case**, separate from the `CH±` pads; the three were reported as not connected to power | reported |
 
 ![Connector detail on the BMS, board still on the pack](../../media/bms/bms-on-pack-02.jpg)
 
@@ -142,7 +162,17 @@ than from the ESC.
 
 ## Fault behaviour
 
-> **TODO** — what the BMS does when unhappy, since that is what an owner actually meets:
+Two states are established:
+
+- **Four LEDs chasing continuously around the ring, which cannot be stopped** — a fault
+  state. Known in the community as the "ring of death". *(reported)*
+- **A charge-cycle loop**: charger goes red → LED(s) come on → the LED goes **completely
+  dark** as the charger turns green → the LED **cold-boots** as the charger turns red
+  again. The indicator dying along with the charge path suggests the controller is
+  power-cycling, not merely that the charge FET is opening. *(reported; the interpretation
+  is inferred)*
+
+> **TODO** — the rest of the picture:
 > - Which faults latch and which self-clear
 > - How a latched fault is cleared — charger connection, load removal, a specific sequence?
 > - What the status LEDs do for each
@@ -155,5 +185,11 @@ conformal coating — see [battery waterproofing](../repairs/battery-waterproofi
 coating is solderable-through and strippable, so it does not stand in the way of future
 work on this board.
 
-> **TODO** — any damage found on the BMS itself after the crash, and anything replaced,
-> bypassed, or modified.
+> **TODO** — a cheap way to narrow down `IC1` without reading the marking: if the analog
+> front end is a SinoWealth SH367309, pin 29 is VSS; if it is a TI BQ76942/52, pin 17 is
+> VSS. One continuity check to `B−` halves the shortlist.
+
+> **Comparison point, not this board.** Another publicly circulating Wave BMS teardown
+> shows PCB number `GW70SA20120100437` and attributes the same spinning-LED symptom to a
+> failed 47 µH inductor. Different marking to ours, and on this board the inductor was
+> inspected and ruled out by the owner — recorded here only so the two aren't confused.
