@@ -31,7 +31,7 @@ so a reader can tell what is true of all Waves and what is true of this one.
 | Motor / ESC supplier | **Hobbywing** — "Powered By Hobbywing" is printed on the motor pod | observed in photo |
 | Drive belt | **Continental Synchrobelt** | observed in photo |
 | Regulatory markings | CE, FC, UN38.3 on the deck underside | observed in photo |
-| Battery capacity | | TODO |
+| Battery capacity | Stock Wave shipped as either **180 Wh** or **99 Wh** — which one this is, is unrecorded | TODO |
 | Motor spec (kV, power) | | TODO |
 | ESC model | | TODO |
 | Deck | | TODO |

@@ -113,7 +113,7 @@ than from the ESC.
 | Structure | Black moulded plastic cell holders / end caps | observed |
 | Cell chemistry, format, model | — | TODO |
 | Series × parallel configuration | — | TODO — see the tap-count note above |
-| Capacity (Ah / Wh) | — | TODO |
+| Capacity (Ah / Wh) | Stock Wave was sold in 180 Wh and 99 Wh variants; which this is, is unrecorded | TODO |
 
 ## Protection thresholds
 
