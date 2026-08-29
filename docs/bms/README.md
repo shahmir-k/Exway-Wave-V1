@@ -150,9 +150,10 @@ than from the ESC.
 
 ## Repair and coating notes
 
-The board was subsequently coated — see
-[battery waterproofing](../repairs/battery-waterproofing.md), where the photographs and the
-open questions about masking and vent paths live.
+The board was subsequently coated with MG Chemicals 422C, a UV-indicating acrylic–silicone
+conformal coating — see [battery waterproofing](../repairs/battery-waterproofing.md). The
+coating is solderable-through and strippable, so it does not stand in the way of future
+work on this board.
 
 > **TODO** — any damage found on the BMS itself after the crash, and anything replaced,
 > bypassed, or modified.

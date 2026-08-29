@@ -51,7 +51,7 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 ### `waterproofing/` — coating
 | File | What it shows |
 | --- | --- |
-| `bms-coated-01.jpg` … `-05.jpg` | 28 August 2026. BMS off the pack with an even blue film over the whole board — read as a conformal coating pass, [pending confirmation](../docs/repairs/battery-waterproofing.md) |
+| `bms-coated-01.jpg` … `-05.jpg` | 28 August 2026. BMS coated with MG Chemicals 422C. The blue glow is the coating's **UV indicator fluorescing in direct sunlight** on a windowsill — not the colour of the product. [Details](../docs/repairs/battery-waterproofing.md#why-the-board-looks-blue) |
 
 ### `incident/`
 | File | What it shows |

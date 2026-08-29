@@ -51,7 +51,7 @@ ExSkate, which only supports R3 remotes and won't talk to this board.
 | [UUID map](docs/protocol/uuids.md) | Every BLE UUID in the app, with confidence markers | Partial |
 | [Method](docs/protocol/method.md) | How the protocol work is done and re-checked | Working |
 | [BMS](docs/bms/README.md) | Battery management board — identity, terminals, connectors | Partial |
-| [Repairs](docs/repairs/README.md) | Crash damage, pack rebuild, waterproofing | Scaffold |
+| [Repairs](docs/repairs/README.md) | Crash damage, pack rebuild, waterproofing | In progress |
 
 The BMS is a `GW0N-1-V08`, date-coded `2025/09/26` — a part number that returns no results
 anywhere on the open web, which is much of the reason these notes exist.

@@ -1,84 +1,87 @@
 # Battery waterproofing
 
-> Read the [safety context](README.md#read-this-first) first — and note the specific
-> warning there about sealing a pack without a pressure path.
+> Read the [safety context](README.md#read-this-first) first — and note the warning there
+> about sealing a pack without a pressure path.
 
-Sealing the Wave pack against water without turning it into a pressure vessel.
+Protecting the pack electronics against water. The shared materials list for the whole
+waterproofing project lives in [board waterproofing](board-waterproofing.md#materials).
 
-## What the photos show
+## Why the board looks blue
 
-The BMS was photographed on 24 August with a bare black soldermask, and again on 28 August
-with the whole board carrying an even blue-tinted, glossy film with white flow marks around
-the connectors and tall components. That reads as a **conformal coating pass between the
-two dates** — but that is an inference from the photographs, not something recorded at the
-time.
+The BMS photographs from 28 August show the board glowing an even blue. **That is the
+coating fluorescing, not a blue-tinted product and not corrosion.**
 
-![The coated BMS, removed from the pack](../../media/waterproofing/bms-coated-03.jpg)
+The coating is **MG Chemicals 422C**, which carries a UV indicator so that coverage can be
+checked under UV-A light — the standard way to verify you haven't missed a corner. The board
+was photographed on a windowsill in direct sun, and the UV in sunlight was enough to set it
+off.
 
-![Coating detail around the connectors and cell-tap edge](../../media/waterproofing/bms-coated-05.jpg)
+![The coated BMS in sunlight — the blue is the coating's UV indicator fluorescing, not the colour of the coating](../../media/waterproofing/bms-coated-03.jpg)
 
-> **TODO** — confirm or correct the above, and name the product used. If it was a coating,
-> the brand and chemistry (acrylic / silicone / urethane) is the single most useful fact on
-> this page; if the blue is something else entirely, say so and this section gets rewritten.
+![Coating coverage around the connectors and the cell-tap edge](../../media/waterproofing/bms-coated-05.jpg)
 
-## The constraint that shapes everything
+Useful as a technique in its own right: if you coat a board with 422C, you can audit your
+own coverage by taking it into sunlight or under a UV torch. Gaps show up as dark patches.
 
-A lithium cell that goes into thermal runaway vents gas, and it vents a lot of it. In an
-open or loosely-sealed enclosure that gas escapes. In a fully sealed one it does not, and
-the enclosure fails structurally instead — which is a substantially worse outcome than the
-water ingress you were trying to prevent.
+## The coating
 
-So the goal is never "airtight". It is water-resistant with a deliberate, protected
-pressure path.
+| Property | Value |
+| --- | --- |
+| Product | MG Chemicals 422C, UV-indicating conformal coating |
+| Chemistry | Acrylic–silicone blend |
+| Flammability | UL94 V-0 |
+| Max service temperature | 200 °C |
+| Applied with | Small paint brush, rather than the aerosol |
+| Surface prep | 99% IPA |
 
-> **TODO** — how this was actually resolved on this pack. Specifically: was a vent membrane
-> (Gore-type / ePTFE), a labyrinth path, or something else used? Or was the pack left
-> deliberately imperfectly sealed, and if so where? This is the single most important
-> decision on the page and a reader needs the real answer, including "I accepted the risk".
+Brushing rather than spraying is the right call for this job: it gives control over exactly
+what gets coated, which matters on a board covered in connectors that must stay clean.
+
+**It stays repairable.** 422C can be soldered through for rework, or removed with an
+appropriate stripper. That is a real advantage over potting, which would have made the BMS
+a disposable part — worth knowing before anyone reaches for epoxy on a board they may need
+to fix later.
+
+> **TODO** — the application detail: how many coats, drying time between them, total cure
+> time before the board went back in, and whether coverage was actually checked under UV
+> afterwards or just assumed.
+
+> **TODO** — what was masked before coating. Connectors, the cell-tap pads, and any sense
+> or programming points all need to stay clear, and this is the step where a coating job
+> goes wrong. Name what was masked and with what.
+
+## The unresolved question: pressure relief
+
+A lithium cell in thermal runaway vents, and it vents a lot of gas. In an open or loosely
+sealed enclosure that gas escapes. In a properly sealed one it does not, and the enclosure
+fails structurally instead — a worse outcome than the water ingress being designed against.
+
+Coating the BMS does not raise this problem at all; coating a board is not sealing a volume.
+It becomes a live question only where **silicone is used to seal the pack or the enclosure
+around it**, which is in the materials list.
+
+> **TODO** — resolve this explicitly, because it is the most consequential decision on the
+> page. Was the battery compartment sealed airtight with the silicone, or was a path left?
+> A deliberate "I sealed it and accepted the risk" is a perfectly legitimate answer for a
+> public document and more useful than silence — but it should be stated rather than left
+> for a reader to assume either way.
 
 ## Target
 
-> **TODO** —
-> - What level of protection was being aimed for (splash, rain, puddles, hosing) — in plain
->   terms, and an IP figure only if it was actually tested rather than assumed
-> - What the failure was that motivated it — prior water ingress, or the crash exposing the
->   pack, or precaution
-
-## Materials
-
-> **TODO** — exact products, because this is where generic advice is useless:
-> - Conformal coating (brand, type — acrylic / silicone / urethane) if used on the BMS
-> - Potting compound if used, and where — noting that potting a BMS makes future repair
->   impossible, which is a real trade-off worth stating
-> - Sealant / adhesive for the enclosure seam (brand, and whether it stays removable)
-> - Gasket material and thickness
-> - Cable gland or wire pass-through sealing method
-> - Anything that was tried and rejected, and why
-
-## Preparation
-
-> **TODO** —
-> - Cleaning and surface prep before anything was applied (isopropyl? what grade?)
-> - What was masked off and must not be coated — connectors, balance headers, sense pads,
->   fuses, the vent path
-> - Whether the pack was at a particular state of charge for the work
-
-## Application
-
-> **TODO** — the actual procedure, in order, with:
-> - Where each material went and how thick
-> - Cure time and conditions for each, and total elapsed time before reassembly
-> - Anything that had to be done while something else was still wet
-> - How the wire pass-throughs were sealed specifically — usually the real leak path
+> **TODO** — what level of protection was being aimed for, in plain terms (splash, rain,
+> puddles, hosing). Quote an IP figure only if something was actually tested. Also: what
+> prompted this — the crash exposing the pack, prior water ingress, or precaution?
+> [The board was ridden in the wet on 23 August](../../media/rides/wet-ride-01.jpg), the day
+> before the incident, which may or may not be related.
 
 ## Verification
 
-> **TODO** — how it was confirmed to work, and be honest about the method:
-> - Was it actually tested (submersion, spray, hose) or only ridden in the wet?
-> - Any insulation resistance measurement before and after
-> - How long it has held up, and through what conditions
-> - Any ingress since
+> **TODO** — how it was confirmed to work:
+> - UV check of coating coverage
+> - Any insulation-resistance measurement before and after
+> - What it has been ridden through since, and for how long
+> - Any ingress found on a later teardown
 
-## What I would do differently
+## What I'd do differently
 
-> **TODO** — including whether the vent decision would be made the same way again.
+> **TODO**
