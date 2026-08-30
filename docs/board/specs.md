@@ -79,6 +79,14 @@ own firmware database, which is what ties this board to a specific firmware line
 > very likely the versions it keeps. Recording them is the only way to know what was lost
 > if the board is ever reset.
 
+## Known failures on this board
+
+| Symptom | Notes |
+| --- | --- |
+| **Rear light diffuser falls out** | Has happened unprompted. Being addressed with a retaining bead of silicone — [details](../repairs/board-waterproofing.md#the-rear-diffuser-is-doing-two-jobs) |
+| Water ingress via a loose battery-case seal | 23 August 2026 — [details](../repairs/battery-repair.md) |
+| Both truck axles bent | 24 August 2026, run over — [details](../repairs/car-incident.md) |
+
 ## Modifications
 
 > **TODO** — running list of anything changed from stock, with dates. The crash repair and

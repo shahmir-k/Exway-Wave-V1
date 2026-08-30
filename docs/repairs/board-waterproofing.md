@@ -87,6 +87,89 @@ cover plates are fully exposed:
 > - Whether anything had to be disconnected first
 > - How the griptape was re-laid and whether the tape shows through underfoot
 
+## Lights, trucks and the tail guard
+
+The trickiest part of the job, and the part with the most separate interfaces. The plan is
+a thin bead of neutral-cure silicone at **every mating surface**, so nothing can get
+underneath or between:
+
+| Interface | Purpose |
+| --- | --- |
+| **Around the rear light diffuser** | Seal against water **and retain the diffuser** — see below |
+| **Rear light module → rear truck / ESC** | Between the two faces, so dust, water and debris can't get in |
+| **Front headlights → front truck** | Everything between the lights and the front truck |
+| **Front truck → deck** | Around the contact patch |
+| **Rear truck → deck** | Around the contact patch |
+| **Front and rear lights → deck** | Around the contact patch |
+| **Tail guard → deck** | Around the contact patch |
+
+![The rear light housing, showing the mating face and the rubber bung](../../media/disassembly/disassembly-11.jpg)
+
+![The deck-side mounting studs and light wiring the module seats onto](../../media/esc/esc-06.jpg)
+
+### The rear diffuser is doing two jobs
+
+**Known failure: the rear diffuser has fallen out on its own before.** That is worth
+recording as a Wave failure mode in its own right — an owner who hasn't lost theirs yet
+should know it can happen.
+
+That makes this bead different from every other one on the list. Everywhere else, the
+silicone is a **gasket** — it fills a gap between two clamped surfaces. Here it also has to
+be an **adhesive**, holding a part in place that nothing else is retaining.
+
+Two things follow:
+
+- **Adhesion depends on what the diffuser is made of.** Neutral-cure silicone bonds well to
+  glass, polycarbonate, acrylic, metal and most painted surfaces. It bonds *poorly* to
+  polypropylene, polyethylene and acetal without a primer — it will look fine, then peel
+  away as a strip later. If the diffuser is one of those, silicone alone will eventually
+  repeat the original failure.
+  > **TODO** — identify the diffuser material before committing. A recycling mark on the
+  > inside face is the easy answer; otherwise, whether a test bead peels cleanly off a
+  > hidden spot after curing tells you what you need to know.
+- **Keep it off the optical face.** A bead around the perimeter only. Silicone on the light
+  output surface scatters the beam and cannot be cleaned off afterwards without marking
+  the diffuser.
+
+### Bolted joints: let the bead squeeze out
+
+For the truck-to-deck and module-to-truck faces, the bead is being compressed by fasteners.
+The standard approach is a **formed-in-place gasket**: apply thin, assemble and torque
+while the silicone is still wet, let it cure clamped, then trim the squeeze-out. That gives
+a gasket which has conformed to both surfaces.
+
+The alternative — curing first, then bolting down — leaves a bead that only touches the
+high spots, and that also relaxes over time as the silicone takes a compression set, which
+loosens the joint.
+
+Thin genuinely matters here, and not only for neatness: a thick bead holds the parts proud
+until it cures, which changes fastener preload and can leave a truck sitting on rubber
+rather than on the deck.
+
+> **TODO** — record which method was used, and whether the trucks were re-torqued after the
+> silicone had cured.
+
+### The fastener holes are their own path
+
+Sealing the perimeter of a truck baseplate stops water tracking in from the side. It does
+nothing about water going straight down the **bolt holes**, which pass through the deck —
+and on a maple-and-fibreglass deck, water in a bolt hole wicks into the core, where it does
+not come out again.
+
+> **TODO** — decide whether the mounting hardware itself gets sealed, and say so either
+> way. This interacts with the threadlocker choice: sealant and threadlocker are both going
+> on the same fasteners, and they have to be applied in an order that doesn't have one
+> contaminating the other.
+
+### This is a reversible job, if you keep it that way
+
+Neutral-cure silicone peels off cured — that is why it's the right choice here over an
+adhesive that would make the lights a one-time assembly. But every one of these joints will
+need the old bead cleaned off before it can be resealed.
+
+> **TODO** — note anywhere the bead ended up genuinely difficult to remove, so the next
+> teardown knows what it's in for.
+
 ## ESC bay
 
 > **TODO** —
