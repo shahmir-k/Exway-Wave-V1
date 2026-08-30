@@ -28,12 +28,18 @@ so a reader can tell what is true of all Waves and what is true of this one.
 
 | Property | Value | Source |
 | --- | --- | --- |
-| Motor / ESC supplier | **Hobbywing** — "Powered By Hobbywing" is printed on the motor pod | observed in photo |
+| **ESC model** | **`HW9015-CNF581-WAVE`** | **confirmed** — ESC label |
+| **ESC voltage** | **DC 36 V** | **confirmed** — ESC label |
+| **ESC current** | **10 A × 2** (dual channel) | **confirmed** — ESC label |
+| **Motor** | **`ST5230-V3L-70KV`** | **confirmed** — ESC label |
+| **ESC built by** | Shenzhen ZYD Intelligent Technology Co., Ltd — `zydtech.com.cn` | **confirmed** — ESC label |
+| **ESC production date** | 2021-08-31 (order `210828017`) | **confirmed** — ESC label |
+| **Battery model** | **`W1`**, charge input **42.5 V** | **confirmed** — battery warning label |
+| Truck angle | **45°**, moulded into the baseplate | **confirmed** — casting mark |
+| Motor / ESC branding | "Powered By Hobbywing" printed on the motor pod, though the ESC label names ZYD as the manufacturer. `HW` in `HW9015` is consistent with a Hobbywing model number | observed in photo |
 | Drive belt | **Continental Synchrobelt** | observed in photo |
 | Regulatory markings | CE, FC, UN38.3 on the deck underside | observed in photo |
-| Battery capacity | Stock Wave shipped as either **180 Wh** or **99 Wh**. **Which one is in this board is unrecorded** — and this is not merely a generic gap: the owner has at least three Wave packs, two of them described as 99 Wh and working, so "the Wave pack" is ambiguous here in a way it isn't for most owners | TODO |
-| Motor spec (kV, power) | | TODO |
-| ESC model | | TODO |
+| Battery capacity | Stock Wave shipped as **180 Wh** or **99 Wh**; which pack this is remains unrecorded, and the owner has at least three Wave packs | TODO |
 | Deck | | TODO |
 | Gearing / pulley ratio | | TODO |
 | Weight as configured | | TODO |
@@ -49,6 +55,12 @@ so a reader can tell what is true of all Waves and what is true of this one.
 > **TODO** — the data-matrix label on the motor pod carries a part or batch number
 > (partially legible as `...2021 V2`, `...22021 061`, `...22021 060`). Read it properly and
 > record it, or decode the data matrix.
+
+![The ESC label: HW9015-CNF581-WAVE, DC36V, 10A×2, motor ST5230-V3L-70KV, built 2021-08-31](../../media/esc/esc-04.jpg)
+
+**Why the ESC model matters:** `HW9015` is the same controller family named in the app's
+own firmware database, which is what ties this board to a specific firmware line — see
+[the firmware archive](../../archive/firmware/README.md).
 
 > **TODO** — fill the remaining rows from the manual once archived, and note anywhere this
 > board deviates from stock, since it's been apart.

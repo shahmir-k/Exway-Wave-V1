@@ -87,11 +87,17 @@ Silkscreen labels of the form `nP` run along one edge of the board. `1P` through
 been read across the various photos, but no single photo shows the full run, so **the total
 count is not established**.
 
-> **TODO** — count the tap pads on the physical board and record the number. This is the
-> highest-value single fact still missing from the repo: it fixes the pack's series count,
-> which in turn fixes nominal voltage, per-cell cutoffs, and what a "normal" balance spread
-> looks like. It is a five-second read with the board in hand and cannot be settled from
-> the existing photographs.
+**Two independent labels now put the pack at 10 series.** The ESC label reads **DC 36 V**
+nominal, and the battery warning label gives a charge input of **42.5 V**. 36 V ÷ 10 =
+3.6 V/cell nominal and 42.5 V ÷ 10 = 4.25 V/cell at full charge, both of which sit exactly
+where a 10S lithium-ion pack should. No other series count fits both figures. That is
+**inferred**, but from two labels that agree rather than from a forum post.
+
+> **TODO** — count the tap pads on the physical board to turn that inference into a
+> confirmation, and to reconcile it with the `nP` labels, which only read up to `7P` in the
+> photographs. If the pack really is 10S, either the tap labelling doesn't run one-per-cell
+> or there are pads not visible in any existing photo. That discrepancy is worth resolving
+> rather than assuming one side is right.
 
 > **TODO** — map tap label → physical cell group, and identify pin 1 of the balance
 > connector against a permanent feature of the board. Reversing a balance connector
@@ -134,7 +140,8 @@ than from the ESC.
 | Insulation | Green fish paper at the terminal end; yellow Kapton elsewhere | observed |
 | Structure | Black moulded plastic cell holders / end caps | observed |
 | Cell chemistry, format, model | — | TODO |
-| Series × parallel configuration | — | TODO — see the tap-count note above |
+| Series | **10S** — 36 V nominal, 42.5 V charge | inferred from two agreeing labels |
+| Parallel | — | TODO |
 | Capacity (Ah / Wh) | Stock Wave was sold in 180 Wh and 99 Wh variants; which this is, is unrecorded | TODO |
 
 ## Protection thresholds

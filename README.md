@@ -56,7 +56,7 @@ extracted from the twelve archived APKs.
 | Document | Covers | Status |
 | --- | --- | --- |
 | [Pairing](docs/pairing.md) | The Android pairing procedure that actually works | Working |
-| [Board specs](docs/board/specs.md) | This board's identity, config, firmware, history | Partial |
+| [Board specs](docs/board/specs.md) | This board's identity, config, firmware, history | Good |
 | [BLE protocol](docs/protocol/README.md) | Services, framing, commands, telemetry | In progress |
 | [UUID map](docs/protocol/uuids.md) | Every BLE UUID in the app, with confidence markers | Partial |
 | [Method](docs/protocol/method.md) | How the protocol work is done and re-checked | Working |
@@ -68,9 +68,9 @@ anywhere on the open web, which is much of the reason these notes exist.
 
 ### [media/](media/README.md) — images
 
-22 photographs spanning purchase, riding, teardown and coating, rotated upright and
-downscaled. Also a shot list of what's still missing — chiefly a legible marking on the BMS
-controller, which would unlock most of the open questions in the BMS notes.
+87 photographs spanning purchase, riding, the water fault, the crash, a full teardown and
+the waterproofing materials — rotated upright and downscaled, with the camera originals
+tracked alongside. Also a shot list of what's still missing.
 
 ## About the status labels
 

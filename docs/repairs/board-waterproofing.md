@@ -23,19 +23,41 @@ Three separate barriers, doing different jobs:
 
 ## Materials
 
-| Item | Purpose | Notes |
+Photographed in full, with part numbers where the packaging shows them.
+
+![The complete materials layout alongside the stripped deck](../../media/materials/materials-01.jpg)
+
+| Item | Spec as purchased | Purpose |
 | --- | --- | --- |
-| **Gorilla Waterproof Patch & Seal Tape** | Applied to the *top* of the deck, underneath the griptape, covering the recessed compartment where the ESC and battery wires connect | The barrier goes on the top surface, so water crossing the deck never reaches the channel |
-| **Heat gun** | Lifting the griptape to get at the deck underneath | |
-| **MG Chemicals 422C** | UV-reactive conformal coating for the PCBs | Acrylic–silicone blend, UL94 V-0, rated to 200 °C, fluoresces under UV-A. See [battery waterproofing](battery-waterproofing.md) |
-| **Small paint brush** | Applying the coating by hand rather than aerosol | Gives control over what gets coated and what stays clear |
-| **GE 100% Silicone 2 Advanced Window & Door** | Sealing seams and joints | Or any **neutral-cure** silicone — see the warning below |
-| **Permatex Dielectric Marine Grease** | Packing connectors | Or ordinary dielectric grease |
-| **Caulking dispenser** | Applying the silicone | |
-| **Caulking tube plugs** | Keeping a part-used tube usable | Silicone skins over fast once opened |
-| **Orange threadlocker** | Fasteners | Blue if orange isn't available |
-| **99% IPA** | Surface prep before coating | The 99% grade matters; rubbing alcohol carries water and additives that leave residue |
-| **Various screwdrivers** | Disassembly | |
+| **Gorilla Waterproof Patch & Seal Tape** | Black, 10 ft / 3.04 m | Applied to the *top* of the deck under the griptape, over the recessed channel where the ESC and battery wiring runs |
+| **Heat gun** | Jobmate | Lifting the griptape |
+| **MG Chemicals 422C** | 55 mL bottle | UV-indicating conformal coating for the PCBs — see [battery waterproofing](battery-waterproofing.md) |
+| **Small paint brush** | Wooden handle, ~6 mm | Brushing the coating on; more control than the aerosol |
+| **GE Advanced Silicone 2** | Clear, 100% silicone, Window & Door, 298 mL cartridge | Sealing seams and joints. **Neutral-cure** — see the warning below |
+| **Permatex Dielectric Grease** | 85 g, part **22064** | Packing connectors |
+| **Permatex Threadlocker Orange** | 10 mL, part **25209**, high strength removable | Fasteners |
+| **Permatex Threadlocker Blue** | 36 mL, part **24240**, medium strength | Fasteners where removable is preferred |
+| **Sharpie oil-based paint marker** | White, fine, **1873937** | Marking |
+| **99% isopropyl alcohol** | Delon, 473 mL | Surface prep before coating |
+| **Caulking gun** | Standard cartridge gun | Applying the silicone |
+| **Caulking tube caps** | SmartCap, 2-pack | Keeping the part-used cartridge usable — silicone skins over fast |
+| **Screwdrivers, hex keys** | | Disassembly |
+
+Two items here weren't in the original written list and are worth calling out, because both
+are the kind of thing that only shows up once someone has actually done the job:
+
+- **A white oil-based paint marker.** On a black board with dozens of near-identical black
+  fasteners, marking orientation and position before things come apart is the difference
+  between reassembly and a puzzle.
+  > **TODO** — say what was actually marked with it.
+- **Blue threadlocker as well as orange.** Orange (25209) is high-strength removable, blue
+  (24240) medium-strength.
+  > **TODO** — which fasteners got which, and why. Enclosure screws that will be opened
+  > again want different treatment from structural ones.
+
+![Threadlocker, heat gun and brush](../../media/materials/materials-05.jpg)
+
+![Dielectric grease and the paint marker](../../media/materials/materials-12.jpg)
 
 ### Use neutral-cure silicone, not acetoxy
 
@@ -50,7 +72,12 @@ Read the tube. If it smells of vinegar, it's the wrong one.
 ## Deck and wiring channel
 
 The Gorilla tape goes on the deck's top face, under the griptape, over the recessed channel
-carrying the ESC and battery wiring.
+carrying the ESC and battery wiring. With the griptape off, the channel and its screwed-down
+cover plates are fully exposed:
+
+![The deck with griptape removed, showing the full length of the recessed wiring channel and its cover plates](../../media/deck/deck-01.jpg)
+
+![One of the moulded channel covers lifted clear](../../media/deck/deck-08.jpg)
 
 > **TODO** — the actual procedure:
 > - Heat gun temperature and technique that lifted the griptape without damaging it or the

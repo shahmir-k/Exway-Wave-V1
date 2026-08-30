@@ -52,11 +52,22 @@ version, which is how the firmware lines below can be attributed with confidence
 | Line | Controller | Role |
 | --- | --- | --- |
 | **SE** | `HW9015_YT1_V1.2` | **The Wave ESC.** `wave.xml` states `<EscModel>Exway Wave</EscModel>` alongside `<Version>SE 02.01.12</Version>` — confirmed, not inferred |
-| HB | `HW9015_V1.1` | Unidentified. Plausibly the hub-motor variant, but that is a guess from the initials alone |
-| SR | `HW6119_YT3_V1.2` | Unidentified. Different controller family, and the only line whose image size changes between versions |
+| HB | `HW9015_V1.1` | Same controller family, different revision. Plausibly the hub-motor variant, but that remains a guess |
+| SR | `HW6119_YT3_V1.2` | **Ruled out for this board** — a different controller family entirely |
 
-> **TODO** — establish what HB and SR actually drive before anyone relies on this table.
-> Guessing wrong here means flashing the wrong image to a live ESC.
+**Corroborated from the hardware.** This board's ESC label reads
+**`HW9015-CNF581-WAVE`**, so the board carries an `HW9015`-family controller. That matches
+the controllers behind the **SE** and **HB** lines and **excludes `SR` / `HW6119`
+outright** — which removes six of the seventeen archived images from consideration in one
+step. Combined with `wave.xml` naming SE as the Wave's ESC firmware, **SE-02.01.12 is the
+image that corresponds to this board.**
+
+![The ESC label naming HW9015-CNF581-WAVE](../../media/esc/esc-04.jpg)
+
+> **TODO** — separate SE from HB definitively. Both are `HW9015`; the difference is the
+> `_YT1_V1.2` vs `_V1.1` revision suffix, and nothing yet read off this board distinguishes
+> them. `wave.xml` pointing at SE is good evidence but is metadata, not a hardware match.
+> Flashing the wrong one of the two is the remaining risk.
 
 ## Wave ESC release history
 

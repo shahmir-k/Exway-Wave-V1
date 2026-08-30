@@ -24,6 +24,8 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 
 ## Inventory
 
+87 originals, 65 of them from the 29 August teardown.
+
 ### `board/` — identification
 | File | What it shows |
 | --- | --- |
@@ -58,6 +60,26 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 | --- | --- |
 | `scene-2318.jpg` | **The only photograph from the scene.** 23:18:50 on Monday 24 August 2026 — 28 minutes after the board was run over. Night flash exposure, which is why it reads as daylight. Deck and one Cloudwheel on a pavement beside a grass verge. [Context](../docs/repairs/car-incident.md#photos) |
 
+### `disassembly/` — full teardown, 29 August 2026
+26 images, 20:31–21:50. Drivetrain and truck removal, the sensor/phase cable break, fastener
+organisation, battery contacts and warning label, and the pack lifted clear of the deck.
+
+### `deck/` — griptape off
+10 images, 20:51–20:54. The deck's top face with the griptape removed, showing the full
+recessed wiring channel and its screwed-down cover plates — the surface the
+[Gorilla tape](../docs/repairs/board-waterproofing.md#deck-and-wiring-channel) targets.
+
+### `esc/` — ESC and drivetrain enclosure
+17 images, 21:22–22:30. The ESC bay opened, the enclosure internals, the battery contact
+block, the circular motor connectors, and **`esc-04.jpg` — the ESC label**, which carries
+the model, voltage, current and motor part numbers now recorded in
+[board specs](../docs/board/specs.md).
+
+### `materials/` — waterproofing supplies
+12 images, 20:42–20:43. Everything laid out beside the stripped deck, plus close-ups with
+part numbers legible. Catalogued in
+[board waterproofing](../docs/repairs/board-waterproofing.md#materials).
+
 ## Conventions
 
 - `<subject>-<detail>-<nn>.jpg`, lowercase, hyphenated. Sequence numbers keep a process in order.
@@ -74,8 +96,9 @@ In priority order:
    converts most of the open questions in [the BMS notes](../docs/bms/README.md) into
    citations. The existing macro gets close and doesn't quite land it.
 2. **The BMS underside.** Never photographed at all.
-3. **The cell-tap edge, full length, in one frame,** so the tap count can be read off
-   rather than inferred — this fixes the pack's series count.
+3. **The cell-tap edge, full length, in one frame.** The ESC and battery labels now put the
+   pack at 10S, but the tap labels only read to `7P` in any photo — that discrepancy needs
+   a single frame of the full edge to resolve.
 4. **The balance connector with pin 1 identifiable** against a permanent board feature.
 5. **Pack cell layout before disassembly** — arrangement and nickel routing.
 6. **Crash damage.** The one scene photograph records location, not damage — none of the
