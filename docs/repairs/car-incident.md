@@ -77,7 +77,7 @@ thing about it.
 | 3 June 2026 | Board bought used | established elsewhere in the repo |
 | **Sunday 23 August 2026, morning** | Water gets into the battery case. Photographed in the wet at 09:38 | reported |
 | Monday 24 August 2026, 19:44–19:56 | BMS out of the board and on the bench — the *water* teardown, already under way | established from photo timestamps |
-| **Monday 24 August 2026, 22:50** | **The board is run over by a car** | **reported** |
+| **Monday 24 August 2026, 22:50** | **The board is run over by a car** | **confirmed** — photographs timestamped 22:50:01–22:50:08 |
 | Monday 24 August 2026, 23:18:50 | [Photographed at the scene](#photos), 28 minutes later | established from photo timestamp |
 | 27 August 2026 | Battery bay open, board powered, status LEDs lit | established elsewhere in the repo |
 | 28 August 2026 | Conformal coating applied to the BMS | established elsewhere in the repo |
@@ -271,6 +271,12 @@ daylight at first glance.
 
 Visible: a grass verge, a concrete pavement, the deck, and one orange Cloudwheel. The blue
 cylindrical object at the bottom of the frame is unidentified.
+
+**The vehicle was also photographed, at 22:50:01–22:50:08** — four frames, within seconds of
+the collision. They independently confirm the reported time and show a white Toyota Camry SE
+with its brake lights on. Those four are held in `photos/` but deliberately **not** placed
+into `media/`, because the licence plate and dealer frame are fully legible and this repo is
+intended to be public. See [media/README.md](../../media/README.md).
 
 > **TODO** — say what this photograph was actually taken to record. It is the only image
 > from the scene, and right now it documents *location* rather than *damage*: none of the

@@ -24,7 +24,14 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 
 ## Inventory
 
-87 originals, 65 of them from the 29 August teardown.
+189 originals. The 30 August batch is the silicone waterproofing session; the 29 August
+batch is the teardown that preceded it.
+
+**Four photographs are deliberately not in `media/`.** The frames at 22:50 on 24 August
+show the vehicle involved in the collision, with its licence plate and dealer frame fully
+legible. They are kept in `photos/` as part of the record, but are not placed into the
+documentation, because this repo is intended to be public and they identify a third party's
+vehicle. Add or blur them as a deliberate decision, not by default.
 
 ### `board/` — identification
 | File | What it shows |
@@ -37,7 +44,7 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 | File | What it shows |
 | --- | --- |
 | `bike-path-01.jpg`, `-02.jpg` | The board on a bike path, Sunday 23 August 2026, 09:38 |
-| `wet-ride-01.jpg`, `-02.jpg` | 09:41 the same morning, board visibly wet. **This is the morning water got into the battery case** — not incidental context |
+| `wet-ride-01.jpg` … `-05.jpg` | 09:38–09:41 the same morning, board visibly wet. **This is the morning water got into the battery case** — not incidental context |
 
 ### `battery/` — bay open
 | File | What it shows |
@@ -50,15 +57,16 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 | `bms-on-pack-01.jpg`, `-02.jpg` | 24 August 2026. BMS on the pack on a bench, connectors and LED daughterboard visible |
 | `bms-detail-ic1.jpg` | Macro of the component side. `IC1` and the designator grid are visible; the chip marking is not legible |
 
-### `waterproofing/` — coating
+### `waterproofing/` — coating and sealing
 | File | What it shows |
 | --- | --- |
 | `bms-coated-01.jpg` … `-05.jpg` | 28 August 2026. BMS coated with MG Chemicals 422C. The blue glow is the coating's **UV indicator fluorescing in direct sunlight** on a windowsill — not the colour of the product. [Details](../docs/repairs/battery-waterproofing.md#why-the-board-looks-blue) |
+| `silicone-01.jpg` … `-84.jpg` | 30 August 17:02 → 31 August 00:32. **The silicone session.** Perimeter beads on the ESC enclosure mating face, the battery contact block and both light housings; the Gorilla Patch & Seal roll; and trim pieces encased in clear silicone. [Details](../docs/repairs/board-waterproofing.md#lights-trucks-and-the-tail-guard) |
 
 ### `incident/`
 | File | What it shows |
 | --- | --- |
-| `scene-2318.jpg` | **The only photograph from the scene.** 23:18:50 on Monday 24 August 2026 — 28 minutes after the board was run over. Night flash exposure, which is why it reads as daylight. Deck and one Cloudwheel on a pavement beside a grass verge. [Context](../docs/repairs/car-incident.md#photos) |
+| `scene-2318.jpg`, `scene-2318-01.jpg`, `-02.jpg` | **The scene.** 23:18:50 on Monday 24 August 2026 — 28 minutes after the board was run over. Night flash exposure, which is why it reads as daylight. Deck and one Cloudwheel on a pavement beside a grass verge. [Context](../docs/repairs/car-incident.md#photos) |
 
 ### `disassembly/` — full teardown, 29 August 2026
 26 images, 20:31–21:50. Drivetrain and truck removal, the sensor/phase cable break, fastener

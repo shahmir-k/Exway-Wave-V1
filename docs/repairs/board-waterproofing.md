@@ -146,8 +146,19 @@ Thin genuinely matters here, and not only for neatness: a thick bead holds the p
 until it cures, which changes fastener preload and can leave a truck sitting on rubber
 rather than on the deck.
 
-> **TODO** — record which method was used, and whether the trucks were re-torqued after the
-> silicone had cured.
+**The photographs answer part of this.** The 30 August session shows a continuous
+perimeter bead laid onto the mating faces *before* assembly — a formed-in-place gasket, not
+a cured-then-bolted one:
+
+![A continuous silicone bead around the ESC enclosure mating face, laid before assembly](../../media/waterproofing/silicone-13.jpg)
+
+![The same approach on a light housing](../../media/waterproofing/silicone-60.jpg)
+
+![Trim encased in clear silicone](../../media/waterproofing/silicone-84.jpg)
+
+> **TODO** — the parts the photographs can't show: whether the fasteners were torqued while
+> the silicone was still wet, how long it was left clamped, and whether anything was
+> re-torqued after cure.
 
 ### The fastener holes are their own path
 
