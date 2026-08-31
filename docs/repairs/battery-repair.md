@@ -11,7 +11,12 @@ was all on the BMS side.
 
 This page is reconstructed from a single source: a long troubleshooting conversation the
 owner had with ChatGPT between roughly 24 and 28 August 2026. Nothing was written down at
-the time in any other form, and no photographs of the corrosion exist in the repo.
+the time in any other form.
+
+**The photographic record starts after the repair had already begun.** The corrosion was
+cleaned off before the first bench photographs were taken on the evening of 24 August, so no
+image of it exists or can exist. Every photograph of this board shows it post-cleaning.
+**owner-reported, first-hand.**
 
 Two consequences a reader should hold on to:
 
