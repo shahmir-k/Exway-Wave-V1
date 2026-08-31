@@ -48,5 +48,10 @@ Every document in this directory links back here rather than restating the above
 | [Battery waterproofing](battery-waterproofing.md) | Sealing the pack without trapping a vent path | Scaffold |
 | [Board waterproofing](board-waterproofing.md) | Enclosure, ESC bay, connectors, drainage | Scaffold |
 
+**Writing this up for other owners?** [docs/guides/](../guides/) holds the public-facing
+versions — Part 1 covers [the battery](../guides/waterproofing-part-1-battery.md). Those
+drop the evidence apparatus and are written for a stranger; keep the facts in sync with the
+pages here.
+
 Related: [BMS reverse engineering](../bms/README.md) — what the battery management board
 actually does and reports, which is what made the repair diagnosable in the first place.

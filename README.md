@@ -24,6 +24,7 @@ pack corroded.
 | Pair the board with an Android phone | [Pairing guide](docs/pairing.md) |
 | Understand how the board talks over Bluetooth | [BLE protocol](docs/protocol/README.md) |
 | Repair or waterproof a Wave | [Repairs](docs/repairs/README.md) |
+| Follow a step-by-step waterproofing guide | [Guides](docs/guides/waterproofing-part-1-battery.md) |
 | Know what's inside the battery | [BMS notes](docs/bms/README.md) |
 
 ## The board
@@ -62,6 +63,7 @@ extracted from the twelve archived APKs.
 | [Method](docs/protocol/method.md) | How the protocol work is done and re-checked | Working |
 | [BMS](docs/bms/README.md) | Battery management board — identity, terminals, connectors | Partial |
 | [Repairs](docs/repairs/README.md) | Crash damage, pack rebuild, waterproofing | In progress |
+| [Guide: battery](docs/guides/waterproofing-part-1-battery.md) | Public write-up of the water-damage repair and pack coating | Draft |
 
 The BMS is a `GW0N-1-V08`, date-coded `2025/09/26` — a part number that returns no results
 anywhere on the open web, which is much of the reason these notes exist.
