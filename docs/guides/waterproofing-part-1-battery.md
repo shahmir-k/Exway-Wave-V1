@@ -20,6 +20,10 @@ Taking apart the 99WH battery was very easy. Since there was no seal I just remo
 
 ![Inside the opened pack — connector block, cells and the XT connector](../../media/waterproofing/silicone-05.jpg)
 
+> **PHOTO NEEDED** — the backplate off with the pack still in the case, showing the four
+> corner screws with washers and the foam. Nothing in the repo shows the retaining method,
+> and it's the part of this paragraph a reader can't picture.
+
 The connectors for the battery are held in place by very long screws. Both the power connector and battery communication connector and placed first, and then the USB connector is placed on top of them. The USB connector shares mounting screws with the other connectors on each side.
 
 ![The connector block seen from inside the case, with the cells behind it](../../media/waterproofing/silicone-03.jpg)
@@ -36,6 +40,11 @@ On my inspection I could not find a permanent fuse on the BMS board. It is my gu
 
 Since my battery was exposed to the elements, the BMS board had corrosion in several places. Much of the BMS board is conformal coated from the factory, however this coating did not cover the MOSFET bank on the BMS board or the button daughterboard. There were also places in the conformal coating where a proper seal was not created and corrosion was still able to happen. The corrosion was the classic green corrosion typical of water damaged electronics.
 
+> **PHOTO NEEDED** — the corrosion itself. There is no photograph of it anywhere, before or
+> after cleaning, and it's the whole premise of the post. Even a phone shot of a remaining
+> patch on another pack would do. If none exists, worth saying so in the text rather than
+> leaving a reader to wonder.
+
 ![The MOSFET bank — the lower half of the board, left uncoated from the factory](../../media/bms/bms-detail-ic1.jpg)
 
 ![The button daughterboard connector, the other uncoated area](../../media/bms/bms-on-pack-02.jpg)
@@ -49,6 +58,10 @@ Board had marking: `GW0N-1-V08`, date code `2025/09/26`. There were no search re
 To fix the water damage I used a clean toothbrush and 99% IPA. I would flood the BMS lightly with IPA and brush away any corrosions. Making sure that the IPA is applied in a way to wash away any pieces of corrosion and not just leave it on top of the BMS.
 
 The MOSFETs were extremely sensitive to corrosion. Even after removing all the visible corrosion the battery was not responsive until I had cleaned around the MOSFETs many more times, making sure to get underneath the MOSFET the best that I could. Only after getting the gunk out from underneath the MOSFETs, did the board start working. The battery now would light up, and start charging. However it would get a fault when charging and bootloop the BMS. After cleaning some more and making sure the IPA was fully dried, the board began to have full normal functionality.
+
+> **PHOTO NEEDED** — the MOSFET bank close up, ideally at the angle you were brushing from,
+> to show what "underneath the MOSFETs" means. This is the single most transferable step in
+> the whole guide and it currently has no picture.
 
 ---
 
@@ -74,6 +87,10 @@ To seal the casing I used GE 100% Advanced Silicone 2 Window and Door caulking t
 
 I made sure to apply dielectric grease onto the JST connector for the button. As well as putting a dab of silicone to keep it from ever coming loose. Do not forget to reapply the black plastic circle onto the back of the daughterboard. I used another dab of silicone to keep it in place as the stickyness was gone after being removed. Silicone can also be applied around the edge of the button light diffuser. I forgot to do it in this battery, but I will be doing that for the rest of my batteries.
 
+> **PHOTO NEEDED** — the button daughterboard with the grease on the JST and the black
+> plastic circle back in place. Two separate small steps that are easy to skip and hard to
+> describe without a picture.
+
 When putting the connectors back into the casing I made sure to apply the silicone around the edges. I used a Q-Tip and tootpick to ensure I was able to control the amount applied. The toothpick was very useful for picking out any extra silicone that got into the connector itself.
 
 ![Silicone worked in around the connector block](../../media/waterproofing/silicone-01.jpg)
@@ -81,6 +98,9 @@ When putting the connectors back into the casing I made sure to apply the silico
 Do not screw in the connectors too hard, it will push them down and make them get pushed out of their sockets. Once the connectors were secured, I also used a Q-tip and toothpick to make sure the gaps were covered from the outside.
 
 After this the only thing left was to apply silicone around the battery case itself. I made sure to wipe down the contact surfaces to ensure as clean of a mating surface as possible. This is where the bulk of the water ingress is stopped so its important to ensure that the seal is reliable. After applying the silicone and closing the case, wipe off all the silicone that squeezes out. And then screw in the case screws for the battery. I then used a Q-tip to get the excess silicone out of all the little nooks and crannies around the battery case.
+
+> **PHOTO NEEDED** — the silicone bead laid around the case mating surface before closing
+> it, and ideally the squeeze-out after. This is the seal that does most of the work.
 
 ---
 
@@ -91,6 +111,10 @@ The last step is to use Gorilla Waterproof Patch and Seal clear tape and some cl
 ![Gorilla Waterproof Patch & Seal](../../media/waterproofing/silicone-65.jpg)
 
 Cut a small square or circle in the clear packing tape, and place it on the button. The sticky side of the tape should be facing away from the button. It SHOULD NOT be sticking to the button. Then you should cut a larger piece out of the Gorilla Waterproof Patch and Seal tape, this tape will be the main defense against water getting into the button. The packing tape piece helps ensure a bubble of air around the button so that the waterproof tape does not leave it permanently pressed down.
+
+> **PHOTO NEEDED** — the finished button: packing tape square down first, then the Gorilla
+> patch over it. This trick is the most original thing in the guide and right now the only
+> image is the tape roll.
 
 Congrats! You have now fully waterproofed your Exway Wave V1 battery! These techniques can also be applied to other electric skateboards and devices. I have not personally tested if the Exway Wave V2 batteries are built the same, but I imagine that the process will be extremely similar.
 
