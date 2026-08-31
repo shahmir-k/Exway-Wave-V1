@@ -18,11 +18,11 @@ After inspecting the 99WH battery I realized that it has NO SEAL whatsoever and 
 
 Taking apart the 99WH battery was very easy. Since there was no seal I just removed the 44 screws and was easily able to pull off the backplate of the battery with minimal light prying. Inside the main battery is held in place in 4 corners by screws with washers. The washers are what actually hold the battery in place and there is foam to ensure that there is is no hard rigid connection against the battery assembly, as well as minimize vibrations.
 
-![The pack out of the deck](../../media/disassembly/disassembly-19.jpg)
+![Inside the opened pack — connector block, cells and the XT connector](../../media/waterproofing/silicone-05.jpg)
 
 The connectors for the battery are held in place by very long screws. Both the power connector and battery communication connector and placed first, and then the USB connector is placed on top of them. The USB connector shares mounting screws with the other connectors on each side.
 
-![The connector block from inside the case, with the cells visible below](../../media/waterproofing/silicone-05.jpg)
+![The connector block seen from inside the case, with the cells behind it](../../media/waterproofing/silicone-03.jpg)
 
 The BMS is directly integrated onto the battery pack. A few cell groups are connected with a wire, but the majority of them are connected right to the nickel tabs. Each connection is covered by silicone. If I had to replace the cells I would be careful not to trip any safeties and disconnect the BMS by removing the highest voltage cell group one at a time.
 
