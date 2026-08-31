@@ -30,7 +30,9 @@ means someone read it off the board, not that it was electrically verified.
 | Assembly | The PCB **cannot be separated from the cell stack** | reported |
 | Date code | `2025/09/26` | **confirmed** — read off the physical board |
 | Form factor | Long, narrow PCB spanning the pack; sits on top of the cells in the deck bay | observed |
-| Main IC | `IC1`, **48-pin TQFP**, markings not legible in photos | observed |
+| Main IC | `IC1`, **48-pin TQFP**. Marking not legible — **it is under the factory conformal coating**, not merely a bad photo | **owner-reported, first-hand** |
+| Fuse | **No permanent fuse found.** Owner's read: self-resetting fuse plus a logic shutdown | owner-reported; mechanism is their inference |
+| Mounting | Integrated directly onto the pack. Most cell groups land straight on nickel tabs, a few join by wire, every joint covered in silicone | **owner-reported, first-hand** |
 | Power devices | Bank of MOSFETs across the lower half of the board | observed |
 | Bulk capacitors | Marked `3M2250 105°C`; smaller devices marked `3M2601` | observed |
 | Inductor | Marked `470` | observed |
@@ -38,12 +40,10 @@ means someone read it off the board, not that it was electrically verified.
 
 ![The BMS in place on top of the pack, board flipped and battery bay cover removed](../../media/battery/bay-open-03.jpg)
 
-> **TODO** — the one photograph that would make this page genuinely useful to another
-> owner: `IC1` shot square-on, in focus, with enough light to read the part marking. A
-> generic analog-front-end number (BQ769xx, SH367xx, or similar) unlocks a public datasheet
-> and turns most of the TODOs below into citations. The
-> [existing macro shot](../../media/bms/bms-detail-ic1.jpg) gets close but the chip face is
-> too dark to read.
+> **TODO** — `IC1` remains unidentified, and the reason is now known: **the marking sits
+> under the factory conformal coating**, so no photograph will ever resolve it. Reading it
+> means stripping coating off the chip face — worth doing only at a teardown where the board
+> is already out, not for its own sake.
 
 > **TODO** — the underside of the board has never been photographed. Worth doing at the
 > next teardown.

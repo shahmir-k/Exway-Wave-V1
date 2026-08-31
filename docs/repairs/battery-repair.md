@@ -39,10 +39,14 @@ the entire record.
 
 The [repairs index](README.md) frames this directory around the board being run over by a
 car. **The troubleshooting log contains no mention of a car, a crash, an impact, or
-deformation of anything.** The fault it documents is water intrusion through a loose
-battery-case seal on the **morning of Sunday 23 August 2026**, [photographed in the wet
-that morning
-2026](../../media/rides/wet-ride-01.jpg).
+deformation of anything.** The fault it documents is water intrusion on the **morning of Sunday 23 August 2026**,
+[photographed in the wet that morning](../../media/rides/wet-ride-01.jpg).
+
+**Corrected by the owner's own writeup:** the earlier version of this page said the water
+got in through a *loose* case seal. It didn't. The 99 Wh pack **has no seal at all** — the
+owner's words: "it has NO SEAL whatsoever and is fully exposed to any water that gets behind
+the battery." That is a design characteristic of the 99 Wh pack, not a fault on this one.
+See [the guide](../guides/waterproofing-part-1-battery.md). **owner-reported, first-hand.**
 
 That does not mean the two are unrelated — a crush event is an obvious way for a case seal
 to end up loose — but the connection is not made anywhere in the source, so it is not made
@@ -61,17 +65,24 @@ here.
 | Cell format | — | TODO |
 | Configuration (S × P) | — | TODO — the BMS cell-tap count is [still uncounted](../bms/README.md#cell-taps) |
 | Nominal voltage | — | TODO |
-| Capacity (Ah / Wh) | — | TODO — the owner's *other two* Wave packs were described as 99 Wh; this one's rating was never stated |
-| Cell make and model | — | TODO |
+| Capacity (Wh) | **99 Wh** | **owner-reported, first-hand** |
+| Cell marking | `INR21700-40E`, 3.6 V — 21700 format | **observed** on a cell barcode label in [`silicone-05.jpg`](../../media/waterproofing/silicone-05.jpg) |
+| Pack barcode | `GW0N1226071P00046` — note the `GW0N` prefix, shared with the BMS silkscreen | **observed**, same photo |
 
 The conversation proceeded throughout on the assumption that this is a 10-series pack at
 36 V nominal. **That figure came from a web search, not from the board**, and this repo has
 not confirmed a series count from either the cell taps or a measurement. Treat every
 per-cell number derived from it as unverified.
 
-> **TODO** — the pack's capacity rating, read off the pack label. The owner distinguished
-> this pack from "my other two 99 Wh batteries" without ever saying what this one is, so
-> the 180 Wh / 99 Wh question is genuinely open for *this* pack specifically.
+**Resolved: this is a 99 Wh pack.**
+
+> **TODO — and it got harder, not easier.** The cell marking `INR21700-40E` implies roughly
+> 4.0 Ah at 3.6 V, about 14.4 Wh per cell. 99 Wh ÷ 14.4 Wh ≈ 7 cells, which would make this
+> a **7S1P** pack — and that fits the BMS cell-tap silkscreen, which only ever reads `1P`
+> through `7P`. But it does **not** fit the 38 V measurement (a 7S pack tops out at 29.4 V),
+> nor the ESC label's DC 36 V, nor the 42.5 V charge input. Three data points now point at
+> 10S and two point at 7S. This needs one measurement across `B+`/`B−` on a known-full pack
+> to settle, and nothing should be built on either figure until then.
 
 ## The fault sequence
 
@@ -101,9 +112,18 @@ Little of the mechanical process was recorded. What is established:
 - The battery case seal was **found loose** before the pack was opened; that is what
   prompted opening it. **reported**
 - There was **standing water inside the enclosure**. **reported**
-- The **BMS PCB could not be separated from the cell stack.** The owner stated this
-  plainly, and it constrained everything afterwards: every cleaning operation on this page
-  was performed with the board still attached to a live cell stack. **reported**
+- The **BMS PCB could not be separated from the cell stack.** Every cleaning operation on
+  this page was performed with the board still attached to a live cell stack. **reported**
+- **Why:** the BMS is integrated directly onto the pack. A few cell groups join by wire, but
+  most connect straight to the nickel tabs, and every joint is covered in silicone.
+  **owner-reported, first-hand**
+- Case opens by removing **44 screws** and light prying — no seal to cut. The pack sits on
+  foam and is held at four corners by screws with washers; the **washers** do the retaining.
+  Connectors are held by very long screws: power and comms go in first, then the USB
+  connector on top, sharing mounting screws on each side. **owner-reported, first-hand**
+- **No permanent fuse found on the BMS.** The owner's read is a self-resetting fuse plus a
+  logic shutdown, reasoning from Exway support telling other owners to leave a faulted pack
+  for 24 hours. **owner-reported; the mechanism is explicitly their inference, not measured**
 
 > **TODO** — the actual teardown sequence: how the case opens, what holds the pack, how the
 > BMS is fixed to it, and *why* the board cannot be separated from the cells. That last one
@@ -121,8 +141,13 @@ The most transferable finding on this page, and the one that explains the failur
 > Most of the BMS board is covered in conformal coating. The places not coated are the
 > connector for the button and light daughterboard, and 9 MOSFETs.
 
-**reported.** Corrosion was found on **both** of those uncoated areas and nowhere else that
-was recorded. The pack failed exactly where the factory coating stopped.
+**reported.** Corrosion was found on both of those uncoated areas.
+
+**Refined by the owner's own writeup, and it weakens the clean version of this claim:**
+there were *also* places where the factory coating had not sealed properly, and corrosion
+got under it there too. So the honest statement is not "it failed exactly where the coating
+stopped" but "it failed where the coating was absent **or imperfect**". The corrosion was
+the classic green typical of water-damaged electronics. **owner-reported, first-hand.**
 
 ![Macro of the BMS component side — the MOSFET bank is the lower part of the board, and it is the area that was left uncoated from the factory](../../media/bms/bms-detail-ic1.jpg)
 
@@ -143,14 +168,28 @@ followed: the board was later coated in full, including the two areas Exway left
 
 Two passes, in this order.
 
-**First pass — dry mechanical.** A clean toothbrush, dry, used to remove the visible
-corrosion products from the two uncoated areas. **reported.** The pack went from state 1 to
-state 2 across this pass — the indicator died entirely and charging stopped. Whether the
-brushing caused that or merely coincided with it is not established.
+**Corrected by the owner's own writeup.** The log-derived account was a dry brush pass
+followed by sparing IPA. First-hand, the method was different, and the two should not be
+confused:
 
-**Second pass — solvent.** After a white film was found still present on the MOSFETs which
-"IPA is not cleaning properly", cleaning continued with **99% IPA**, followed by drying
-before any power was reconnected. **reported.**
+> "I used a clean toothbrush and 99% IPA. I would flood the BMS lightly with IPA and brush
+> away any corrosions. Making sure that the IPA is applied in a way to wash away any pieces
+> of corrosion and not just leave it on top of the BMS."
+
+**The load-bearing detail is the MOSFETs.** Removing the visible corrosion was not enough —
+the pack stayed dead until the owner had cleaned *underneath* the MOSFETs repeatedly. Only
+once that residue came out did the board start working, at which point it lit up and began
+charging, then bootlooped on a charge fault until further cleaning and full drying.
+**owner-reported, first-hand.**
+
+That reframes the fault. It was not surface corrosion; it was contamination trapped under
+the packages. Which is why it took several passes, and why it appeared to get worse before
+it got better.
+
+For the record, the superseded log-derived version read: a first dry-toothbrush pass on the
+two uncoated areas (state 1 → state 2), then a second pass with 99% IPA after a white film
+was found on the MOSFETs that "IPA is not cleaning properly".
+
 
 Two constraints shaped this, both worth stating because they are what a reader will hit too:
 

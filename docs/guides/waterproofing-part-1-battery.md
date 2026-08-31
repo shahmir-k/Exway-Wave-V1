@@ -1,193 +1,114 @@
-# Part 1: the battery — scaffold
+# Fully waterproofing the Exway Wave V1 — Part 1: the battery
 
-Everything the repo has on record about the water damage and the pack coating, laid out in
-post order so you don't have to hold it all in your head while writing.
+## Intro
 
-- **On record** — verified from the repo. Facts, not phrasing. Rewrite freely.
-- **Only you** — not written down anywhere. Prompts, not blanks to fill mechanically.
-- **Photos** — what exists for that section.
+Hello, my name is Shahmir. I have been riding electric skateboards for over 6 years. I have a degree in Electrical and Computer engineering.
 
-Section order is a suggestion. Move or drop anything.
+Waterproofing my electric skateboard is something that I think is absolutely necessary, and it is something I have a great deal of experience in. My previous electric skateboard was a Eovan Carbon Pro that I fully waterproofed and rode daily in heavy snow and slush.
 
----
+The Exway Wave V1 is a significantly easier board to waterproof in my opinion. It already is designed with water resistance in mind. With the ESC fully potted, and the 180WH battery relatively sealed. I have several 99WH batteries, which ARE NOT water resistant or have any IPXX rating. (I found this out the hard way when it started raining during a ride)
 
-## 1. Opening
+![Riding in the wet — the morning that started all this](../../media/rides/wet-ride-01.jpg)
 
-**On record**
-- Ridden in the rain, morning of Sunday 23 Aug 2026.
-- Water entered via a loose battery-case seal. Standing water found inside the enclosure.
-- Pack dead by that afternoon: four LEDs chasing in a circle, no charge.
-- Recovered over ~4 days. No cells replaced, nothing desoldered, no parts bought.
-- Cell stack never opened. All work on the BMS side.
-
-**Only you**
-- Where you were riding, how wet it actually was.
-- When you first noticed something wrong.
-- Whether you suspected the seal before opening it or found it after.
-
-**Photos** — `media/rides/wet-ride-01.jpg` … `-05.jpg` (board visibly wet, 09:38–09:41 that morning)
+After inspecting the 99WH battery I realized that it has NO SEAL whatsoever and is fully exposed to any water that gets behind the battery.
 
 ---
 
-## 2. Safety
+## Initial Dissasembly and Observations
 
-**On record**
-- BMS **cannot be separated from the cell stack**. All work happens on a live pack.
-- Therefore no wet cleaning: no baths, no ultrasonic, no rinsing.
-- A shorted pack doesn't trip anything.
-- Swollen / hot / deformed cells = different situation, not this repair.
+Taking apart the 99WH battery was very easy. Since there was no seal I just removed the 44 screws and was easily able to pull off the backplate of the battery with minimal light prying. Inside the main battery is held in place in 4 corners by screws with washers. The washers are what actually hold the battery in place and there is foam to ensure that there is is no hard rigid connection against the battery assembly, as well as minimize vibrations.
 
-**Only you**
-- What precautions you actually took. Where you worked, what you had nearby.
-- Anything that scared you or that you'd insist someone else do differently.
+![The pack out of the deck](../../media/disassembly/disassembly-19.jpg)
 
----
+The connectors for the battery are held in place by very long screws. Both the power connector and battery communication connector and placed first, and then the USB connector is placed on top of them. The USB connector shares mounting screws with the other connectors on each side.
 
-## 3. The finding — where the factory coating stops
+![The connector block from inside the case, with the cells visible below](../../media/waterproofing/silicone-05.jpg)
 
-**On record**
-- Most of the BMS is conformal-coated from the factory.
-- Two areas are **not**: the button/light daughterboard connector, and a bank of MOSFETs (counted as nine).
-- Corrosion was found on **both**, and nowhere else recorded.
-- Board marking: `GW0N-1-V08`, date code `2025/09/26`. No search results anywhere online.
-- `IC1` is a 48-pin TQFP; marking not legible in any photo.
+The BMS is directly integrated onto the battery pack. A few cell groups are connected with a wire, but the majority of them are connected right to the nickel tabs. Each connection is covered by silicone. If I had to replace the cells I would be careful not to trip any safeties and disconnect the BMS by removing the highest voltage cell group one at a time.
 
-**Only you**
-- What the corrosion actually looked like.
-- Whether you spotted the coating boundary immediately or worked it out later.
-- Whether the nine MOSFETs are one bank or split across charge/discharge.
+![The BMS sitting directly on the pack](../../media/bms/bms-on-pack-01.jpg)
 
-**Photos** — `media/bms/bms-detail-ic1.jpg` (component side, MOSFET bank), `media/bms/bms-on-pack-02.jpg` (daughterboard connector)
-
-**Gap** — no photograph of the corrosion exists, before or after cleaning.
+On my inspection I could not find a permanent fuse on the BMS board. It is my guess that the BMS uses some kind of self resetting fuse along with a logic based shutdown. My reason for thinking it has a self-resetting fuse is due to previous comments made by Exway support to leave the battery alone for 24 hours when users were encountering issues with their batteries in other reddit threads.
 
 ---
 
-## 4. The fault sequence
+## The corrosion, and where the factory coating stops
 
-**On record** — five states, in order:
+Since my battery was exposed to the elements, the BMS board had corrosion in several places. Much of the BMS board is conformal coated from the factory, however this coating did not cover the MOSFET bank on the BMS board or the button daughterboard. There were also places in the conformal coating where a proper seal was not created and corrosion was still able to happen. The corrosion was the classic green corrosion typical of water damaged electronics.
 
-| # | Behaviour |
-| --- | --- |
-| 1 | Four LEDs chasing in a circle, continuous, unstoppable |
-| 2 | No LED at all. Charger connected, no charge |
-| 3 | Loop: charger red → **one** LED on → LED goes completely dark as charger turns green → LED cold-boots, charger red → repeat |
-| 4 | Same loop, but **three** LEDs in sequence before each shutdown |
-| 5 | Normal |
+![The MOSFET bank — the lower half of the board, left uncoated from the factory](../../media/bms/bms-detail-ic1.jpg)
 
-- State 3 detail on record: the LED went **completely dark** at the same instant the charger went green, then **cold-booted**. Not just a MOSFET opening — the controller was power-cycling.
+![The button daughterboard connector, the other uncoated area](../../media/bms/bms-on-pack-02.jpg)
 
-**Only you**
-- Roughly when each state started, and what you'd just done before it changed.
-- Which state made you think it was recoverable.
-
-**Photos** — `media/battery/bay-open-01.jpg` (status LED ring lit, bay open)
+Board had marking: `GW0N-1-V08`, date code `2025/09/26`. There were no search results anywhere online. The main IC was a 48-pin TQFP from what I could tell. The marking was not legible through the factory conformal coating. ;
 
 ---
 
-## 5. What was ruled out
+## Fixing the water damage
 
-**On record**
-- **Discharge side fine** — pack installed on the board mid-fault, rode normally. Fault confined to charge path.
-- **`470` inductor not the cause** — another published Wave BMS teardown blames a failed 47 µH inductor for the same symptom. Yours was checked: "it's not loose at all". Inspected, never measured.
-- **BMS chip identity** — never resolved.
-- **Not done deliberately:** `B−` to `P−` never shorted; pack never force-charged across raw cell terminals; no reset/wake pin touched; board not recoated while the fault was live.
+To fix the water damage I used a clean toothbrush and 99% IPA. I would flood the BMS lightly with IPA and brush away any corrosions. Making sure that the IPA is applied in a way to wash away any pieces of corrosion and not just leave it on top of the BMS.
 
-**Only you**
-- Why you ruled out the inductor by feel rather than measuring.
-- Anything else you tested that isn't listed.
+The MOSFETs were extremely sensitive to corrosion. Even after removing all the visible corrosion the battery was not responsive until I had cleaned around the MOSFETs many more times, making sure to get underneath the MOSFET the best that I could. Only after getting the gunk out from underneath the MOSFETs, did the board start working. The battery now would light up, and start charging. However it would get a fault when charging and bootloop the BMS. After cleaning some more and making sure the IPA was fully dried, the board began to have full normal functionality.
 
 ---
 
-## 6. Cleaning — pass 1 (dry)
+## Recoating the board
 
-**On record**
-- Clean, **dry** toothbrush on the two uncoated areas.
-- Pack went state 1 → state 2 across this pass. Indicator died entirely.
+Once the battery was fully functioning again, I used MG Chemicals 422C UV reactive silicone conformal coating to completely recoat the circuit board. Recoating all the factory conformal coat and making sure that the entire board was covered edge to edge, including any wire solder points. I applied 4-5 layers using a small paintbrush, ensuring that I had built up thick coverage of all components on the board. You can use a UV light or bring the workpiece near the sun to see what areas fluoresces blue.
 
-**Only you**
-- How aggressive you were, and whether you worried about the brush.
-- Your reaction when it got worse.
+![The recoated board in sunlight. The blue is the coating's UV indicator fluorescing — not the colour of the product, and not corrosion](../../media/waterproofing/bms-coated-03.jpg)
 
----
+![Coverage around the connectors and the cell tap edge](../../media/waterproofing/bms-coated-05.jpg)
 
-## 7. Cleaning — pass 2 (solvent)
+I applied two coats of the conformal coating to the button light daughterboard as well.
 
-**On record**
-- White film left on the MOSFETs that the brush didn't shift; "IPA is not cleaning properly".
-- **99% IPA**, used sparingly, dried before reconnecting anything.
-- Pack was not left cycling on the charger to dry — disconnected and left open between attempts.
+The conformal coating process is one that takes a lot of patience. You want to make sure that you build up several coats, making sure to let each of them dry for 30min-1hr in between. This is usually a great time to watch some youtube and do your coats while you watch your favourite sloptubers :)
 
-**Only you**
-- Drying time between each state, in hours. Airflow or desiccant?
-- Did the white film ever fully come off, or was it still there when you coated over it?
-- How you applied the IPA given you couldn't flood the board.
+After the coatings were all dry it came time to reassemble the battery and seal the casing.
 
 ---
 
-## 8. Recovery
+## Sealing the casing
 
-**On record**
-- Full recovery. Your words: "I have completely dried the board. All functionality is back to normal."
-- In service since 28 Aug 2026.
+To seal the casing I used GE 100% Advanced Silicone 2 Window and Door caulking tubes. For these applications you want to pick a 99-100% silicone due to the elasticity and surface bonding that silicone provides. You want to make sure that you use a neutral cure, non acetoxy based silicone so that it does not create acetic acid as it cures. This can react with certain materials as well as cause corrosion on electronics.
 
-**Only you**
-- How long before you trusted it.
-- First ride after.
+I made sure to apply dielectric grease onto the JST connector for the button. As well as putting a dab of silicone to keep it from ever coming loose. Do not forget to reapply the black plastic circle onto the back of the daughterboard. I used another dab of silicone to keep it in place as the stickyness was gone after being removed. Silicone can also be applied around the edge of the button light diffuser. I forgot to do it in this battery, but I will be doing that for the rest of my batteries.
 
----
+When putting the connectors back into the casing I made sure to apply the silicone around the edges. I used a Q-Tip and tootpick to ensure I was able to control the amount applied. The toothpick was very useful for picking out any extra silicone that got into the connector itself.
 
-## 9. The coating
+![Silicone worked in around the connector block](../../media/waterproofing/silicone-01.jpg)
 
-**On record**
-- **MG Chemicals 422C.** Acrylic–silicone blend, UL94 V-0, rated to 200 °C, 55 mL bottle.
-- **UV indicator** — fluoresces under UV-A, so coverage can be checked; gaps show as dark patches.
-- The blue in the photos is that indicator under sunlight, not the product colour and not corrosion.
-- **Solderable-through and strippable** — unlike potting, doesn't make the board disposable.
-- Applied with a **small brush**, not the aerosol.
-- Surface prep: **99% IPA**.
-- Coating went on **only after** state 5.
+Do not screw in the connectors too hard, it will push them down and make them get pushed out of their sockets. Once the connectors were secured, I also used a Q-tip and toothpick to make sure the gaps were covered from the outside.
 
-**Only you**
-- Number of coats, time between them, total cure before it went back in.
-- What you masked, and with what.
-- Did you UV-check coverage afterwards, or assume it?
-- Whether you coated the two factory-bare areas specifically, or the whole board.
-
-**Photos** — `media/waterproofing/bms-coated-03.jpg` (UV fluorescing in sunlight), `-05.jpg` (coverage at connectors and cell-tap edge)
+After this the only thing left was to apply silicone around the battery case itself. I made sure to wipe down the contact surfaces to ensure as clean of a mating surface as possible. This is where the bulk of the water ingress is stopped so its important to ensure that the seal is reliable. After applying the silicone and closing the case, wipe off all the silicone that squeezes out. And then screw in the case screws for the battery. I then used a Q-tip to get the excess silicone out of all the little nooks and crannies around the battery case.
 
 ---
 
-## 10. Still unknown
+## Waterproofing the button
 
-**On record**
-- **Cell group voltages were never measured**, in any fault state. Contamination vs. a marginal cell group was never distinguished.
-- Only electrical reading taken: **38 V**. Which terminal pair it came from wasn't recorded.
-- Cell configuration: ESC label says DC 36 V, battery label says 42.5 V charge input → both divide by ten → 10S. But BMS cell-tap silkscreen only reads to `7P` in any photo.
-- Charge-port daughterboard: three wires from the port to a small PCB glued to the casing, not connected to power. Function never determined.
+The last step is to use Gorilla Waterproof Patch and Seal clear tape and some clear packing tape to create a water proof seal around the button of the battery.
 
-**Only you**
-- Whether you want this section in the post at all.
-- Whether you've measured anything since.
+![Gorilla Waterproof Patch & Seal](../../media/waterproofing/silicone-65.jpg)
+
+Cut a small square or circle in the clear packing tape, and place it on the button. The sticky side of the tape should be facing away from the button. It SHOULD NOT be sticking to the button. Then you should cut a larger piece out of the Gorilla Waterproof Patch and Seal tape, this tape will be the main defense against water getting into the button. The packing tape piece helps ensure a bubble of air around the button so that the waterproof tape does not leave it permanently pressed down.
+
+Congrats! You have now fully waterproofed your Exway Wave V1 battery! These techniques can also be applied to other electric skateboards and devices. I have not personally tested if the Exway Wave V2 batteries are built the same, but I imagine that the process will be extremely similar.
 
 ---
 
-## 11. Materials
+## Materials
 
 | Item | Spec |
 | --- | --- |
-| MG Chemicals 422C | 55 mL bottle |
-| 99% isopropyl alcohol | Delon, 473 mL |
-| Small paint brush | ~6 mm, wooden handle |
-| Toothbrush | clean, dry |
-| Multimeter | — |
+| MG Chemicals 422C conformal coating | 55 mL bottle, UV indicator |
+| GE Advanced Silicone 2, Window & Door | 100% silicone, neutral cure, clear, 298 mL |
+| Gorilla Waterproof Patch & Seal tape | clear |
+| Clear packing tape | — |
+| Dielectric grease | Permatex, 85 g, part 22064 |
+| 99% isopropyl alcohol | 473 mL |
+| Small paint brush | ~6 mm |
+| Toothbrush | clean |
+| Q-tips and toothpicks | — |
+| Screwdrivers | — |
 
-**Only you** — anything used that isn't listed. Cost, if you want it in.
-
----
-
-## Reference
-
-Full versions with evidence markers: [battery-repair.md](../repairs/battery-repair.md),
-[battery-waterproofing.md](../repairs/battery-waterproofing.md),
-[BMS notes](../bms/README.md).
+![Everything laid out](../../media/materials/materials-01.jpg)

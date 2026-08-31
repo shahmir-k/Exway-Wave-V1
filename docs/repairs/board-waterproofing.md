@@ -183,9 +183,14 @@ need the old bead cleaned off before it can be resealed.
 
 ## ESC bay
 
+**The ESC is already potted from the factory** — the PCB sits under black compound, with only
+the tall electrolytics and the connectors standing proud
+([photo](../../media/esc/esc-01.jpg)). That changes the job: the ESC needs its *enclosure and
+connectors* sealed, not its board coated.
+
 > **TODO** —
-> - Whether the ESC was coated with 422C as well as the BMS, and whether it was removed
->   from the board to do it
+> - Whether anything was coated on the ESC side despite the potting, and whether it was
+>   removed from the board to do it
 > - What was masked — connectors, programming or debug headers, any MOSFET thermal path
 > - **Thermal consequence**: coating and sealing both reduce heat shedding. Was any
 >   temperature change observed afterwards, on the app telemetry or by touch after a hard

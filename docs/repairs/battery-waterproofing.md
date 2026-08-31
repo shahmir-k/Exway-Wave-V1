@@ -42,13 +42,19 @@ appropriate stripper. That is a real advantage over potting, which would have ma
 a disposable part — worth knowing before anyone reaches for epoxy on a board they may need
 to fix later.
 
-> **TODO** — the application detail: how many coats, drying time between them, total cure
-> time before the board went back in, and whether coverage was actually checked under UV
-> afterwards or just assumed.
+**Answered by the owner's writeup** — all **owner-reported, first-hand**:
 
-> **TODO** — what was masked before coating. Connectors, the cell-tap pads, and any sense
-> or programming points all need to stay clear, and this is the step where a coating job
-> goes wrong. Name what was masked and with what.
+- **4–5 coats** on the BMS, brushed, built up to thick coverage over every component.
+- **2 coats** on the button/light daughterboard.
+- **30–60 minutes drying between coats.**
+- Coverage was **checked** — under a UV light, or by taking the board into sunlight and
+  looking for what fluoresces blue.
+- Recoated **edge to edge**, over the factory coating as well, including wire solder points.
+
+> **TODO** — masking is still unrecorded. The writeup describes coating edge to edge
+> including solder points, but does not say what was kept clear. Given the connectors were
+> later sealed with silicone and dielectric grease rather than coated, they were presumably
+> masked or avoided — but that is an inference, not a statement.
 
 ## The unresolved question: pressure relief
 
@@ -60,19 +66,31 @@ Coating the BMS does not raise this problem at all; coating a board is not seali
 It becomes a live question only where **silicone is used to seal the pack or the enclosure
 around it**, which is in the materials list.
 
-> **TODO** — resolve this explicitly, because it is the most consequential decision on the
-> page. Was the battery compartment sealed airtight with the silicone, or was a path left?
-> A deliberate "I sealed it and accepted the risk" is a perfectly legitimate answer for a
-> public document and more useful than silence — but it should be stated rather than left
-> for a reader to assume either way.
+**Answered, implicitly: the case was fully sealed.** The owner's procedure runs a silicone
+bead around the whole case mating surface, seals every connector from inside and out, and
+then tapes over the button. No vent or pressure path is described anywhere.
+
+That is a legitimate engineering choice — the 99 Wh pack ships with *no* seal at all, so
+this is strictly more protection than stock, and the enclosure is screwed rather than
+bonded, which gives the fasteners a plausible relief path under pressure.
+
+> **TODO** — state it deliberately rather than leaving it implied. If the screwed joint is
+> being relied on as the relief path, say so; if the pack is genuinely airtight now, say
+> that instead.
 
 ## Target
 
-> **TODO** — what level of protection was being aimed for, in plain terms (splash, rain,
-> puddles, hosing). Quote an IP figure only if something was actually tested. Also: what
-> prompted this — the crash exposing the pack, prior water ingress, or precaution?
-> [The board was ridden in the wet on 23 August](../../media/rides/wet-ride-01.jpg), the day
-> before the incident, which may or may not be related.
+**What prompted it is now clear:** riding the 99 Wh pack in the rain, discovering it has no
+seal, and having it fail. Not the crash.
+
+**A note on the stock rating.** Exway markets the Wave as **IP55**, including the 99 Wh belt
+models. The guide states the 99 Wh packs have no IP rating; the marketing says otherwise
+while the teardown found no seal. Both can be true if the IP55 claim covers the assembled
+board rather than the swappable pack in isolation — but the discrepancy is worth stating
+precisely rather than either way round.
+
+> **TODO** — what level of protection is being aimed for now, in plain terms. Quote an IP
+> figure only if something is actually tested.
 
 ## Verification
 

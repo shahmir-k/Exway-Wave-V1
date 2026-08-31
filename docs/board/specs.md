@@ -39,7 +39,10 @@ so a reader can tell what is true of all Waves and what is true of this one.
 | Motor / ESC branding | "Powered By Hobbywing" printed on the motor pod, though the ESC label names ZYD as the manufacturer. `HW` in `HW9015` is consistent with a Hobbywing model number | observed in photo |
 | Drive belt | **Continental Synchrobelt** | observed in photo |
 | Regulatory markings | CE, FC, UN38.3 on the deck underside | observed in photo |
-| Battery capacity | Stock Wave shipped as **180 Wh** or **99 Wh**; which pack this is remains unrecorded, and the owner has at least three Wave packs | TODO |
+| Battery capacity | **99 Wh** (the repaired pack). The owner runs several 99 Wh packs; 180 Wh is a separate variant | **owner-reported, first-hand** |
+| Cell marking | `INR21700-40E`, 3.6 V — 21700 format | observed on a pack barcode label |
+| Pack barcode | `GW0N1226071P00046` | observed |
+| ESC potting | **Potted from the factory**, electrolytics standing proud of the compound | observed |
 | Deck | | TODO |
 | Gearing / pulley ratio | | TODO |
 | Weight as configured | | TODO |
