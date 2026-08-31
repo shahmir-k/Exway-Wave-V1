@@ -40,10 +40,11 @@ On my inspection I could not find a permanent fuse on the BMS board. It is my gu
 
 Since my battery was exposed to the elements, the BMS board had corrosion in several places. Much of the BMS board is conformal coated from the factory, however this coating did not cover the MOSFET bank on the BMS board or the button daughterboard. There were also places in the conformal coating where a proper seal was not created and corrosion was still able to happen. The corrosion was the classic green corrosion typical of water damaged electronics.
 
-> **PHOTO NEEDED** — the corrosion itself. There is no photograph of it anywhere, before or
-> after cleaning, and it's the whole premise of the post. Even a phone shot of a remaining
-> patch on another pack would do. If none exists, worth saying so in the text rather than
-> leaving a reader to wonder.
+> **NOTE — no corrosion photo exists, and one can't be taken now.** The 24 August bench
+> photos were checked: that macro is centred on `IC1` and the MOSFET bank isn't in frame, so
+> it wasn't captured before cleaning. Two options, your call — say so in a half-sentence so a
+> reader isn't left wondering, or grab a shot from the next 99 Wh pack you open if it happens
+> to have any. Nothing else in the guide depends on it.
 
 ![The MOSFET bank — the lower half of the board, left uncoated from the factory](../../media/bms/bms-detail-ic1.jpg)
 
