@@ -1,242 +1,193 @@
-# Waterproofing the Exway Wave V1 — Part 1: the battery
+# Part 1: the battery — scaffold
 
-*Draft of a Reddit post. Also lives in this repo as documentation — see
-[posting notes](#posting-notes) at the end for what to change before it goes up.*
+Everything the repo has on record about the water damage and the pack coating, laid out in
+post order so you don't have to hold it all in your head while writing.
 
----
+- **On record** — verified from the repo. Facts, not phrasing. Rewrite freely.
+- **Only you** — not written down anywhere. Prompts, not blanks to fill mechanically.
+- **Photos** — what exists for that section.
 
-## Water killed my Wave battery, and it failed in exactly the spot Exway didn't coat
-
-I rode my Wave V1 in the rain one Sunday morning. By that afternoon the battery was dead —
-four LEDs chasing in a circle, forever, no charge, no response.
-
-I got it back. No cells replaced, nothing desoldered, no parts bought. What I found on the
-way is the part worth your time:
-
-**Exway conformal-coats almost the whole BMS at the factory — but not two areas. Mine
-corroded on exactly those two areas and nowhere else.**
-
-If you own a Wave and ride it anywhere near water, that's the thing to take away. The rest
-of this post is what happened, how I recovered it, and how I've since coated it so it
-doesn't happen again.
-
-This is Part 1 of a series. Part 2 covers the deck, ESC bay, lights and trucks.
+Section order is a suggestion. Move or drop anything.
 
 ---
 
-## Read this before you open anything
+## 1. Opening
 
-Damaged lithium packs are genuinely dangerous, and impact or water damage is the worst kind
-because most of it is invisible.
+**On record**
+- Ridden in the rain, morning of Sunday 23 Aug 2026.
+- Water entered via a loose battery-case seal. Standing water found inside the enclosure.
+- Pack dead by that afternoon: four LEDs chasing in a circle, no charge.
+- Recovered over ~4 days. No cells replaced, nothing desoldered, no parts bought.
+- Cell stack never opened. All work on the BMS side.
 
-- **The BMS on the Wave pack cannot be separated from the cell stack.** I tried. That means
-  every single thing I describe below was done with the board still physically attached to a
-  live 10S pack. There is no "unplug it and work on the bench" option here.
-- Because of that, **there is no wet cleaning.** No isopropyl baths, no ultrasonic, no
-  rinsing. You clean sparingly and you let it dry.
-- A shorted pack doesn't trip anything. It just dumps. Watch what your tools touch.
-- If your pack is swollen, hot, smells, or has visibly deformed cells — stop. That is not
-  this repair. That is a new pack.
+**Only you**
+- Where you were riding, how wet it actually was.
+- When you first noticed something wrong.
+- Whether you suspected the seal before opening it or found it after.
 
-I am not an electrical engineer. This is what worked on one board. Your risk assessment is
-your own.
-
----
-
-## The failure: where Exway's coating stops
-
-Most of the Wave BMS comes conformal-coated from the factory. Two areas don't:
-
-1. **the connector for the button / light daughterboard**, and
-2. **a bank of MOSFETs** — I counted nine.
-
-Both of those had corrosion on them. Nothing else on the board did.
-
-That's not bad luck, that's a design boundary. Water got in, sat on the only two exposed
-areas, and killed the charge side. If you're going to preventively coat anything on your
-Wave, coat those two.
-
-![The BMS component side — the MOSFET bank is the lower half of the board](../../media/bms/bms-detail-ic1.jpg)
-
-![The daughterboard connector, the other uncoated area](../../media/bms/bms-on-pack-02.jpg)
-
-**Board marking, for anyone searching:** `GW0N-1-V08`, date code `2025/09/26`. That returns
-zero results anywhere online, which is roughly why I wrote this up.
+**Photos** — `media/rides/wet-ride-01.jpg` … `-05.jpg` (board visibly wet, 09:38–09:41 that morning)
 
 ---
 
-## How it failed, step by step
+## 2. Safety
 
-The fault moved through five distinct states over about four days. If yours is doing one of
-these, this table might save you some panic:
+**On record**
+- BMS **cannot be separated from the cell stack**. All work happens on a live pack.
+- Therefore no wet cleaning: no baths, no ultrasonic, no rinsing.
+- A shorted pack doesn't trip anything.
+- Swollen / hot / deformed cells = different situation, not this repair.
 
-| State | What it did | What it meant |
-| --- | --- | --- |
-| 1 | Four battery LEDs chasing in a circle, continuously, unstoppable | The original fault. Some people call it the "ring of death" |
-| 2 | No LED at all. Charger connected, no charge | After my first cleaning pass. Looked worse. Wasn't. |
-| 3 | Loop: charger red → **one** LED on → LED goes **completely dark** as charger turns green → LED **cold-boots**, charger red → repeat | Progress |
-| 4 | Same loop, but **three** LEDs coming up in sequence before each shutdown | More progress |
-| 5 | Normal | Done |
-
-State 3 is the interesting one. The LED went **completely dark** at the same instant the
-charger went green, then **cold-booted** on the next cycle. A charge MOSFET just opening on
-a protection threshold wouldn't take the indicator down with it — the whole controller was
-power-cycling.
-
-**Important context so nobody over-reads this:** the states progressed monotonically toward
-normal across successive cleaning and drying passes, with nothing replaced and nothing
-repaired. That is exactly what contamination drying out looks like. It is *also* not
-distinguishable from a marginal cell group settling down — see the honesty section below.
+**Only you**
+- What precautions you actually took. Where you worked, what you had nearby.
+- Anything that scared you or that you'd insist someone else do differently.
 
 ---
 
-## The repair
+## 3. The finding — where the factory coating stops
 
-### What I could rule out immediately
+**On record**
+- Most of the BMS is conformal-coated from the factory.
+- Two areas are **not**: the button/light daughterboard connector, and a bank of MOSFETs (counted as nine).
+- Corrosion was found on **both**, and nowhere else recorded.
+- Board marking: `GW0N-1-V08`, date code `2025/09/26`. No search results anywhere online.
+- `IC1` is a 48-pin TQFP; marking not legible in any photo.
 
-The **discharge side was fine the whole time.** I put the pack on the board mid-fault and it
-rode normally. That confined everything to the charge path.
+**Only you**
+- What the corrosion actually looked like.
+- Whether you spotted the coating boundary immediately or worked it out later.
+- Whether the nine MOSFETs are one bank or split across charge/discharge.
 
-There's a published teardown of another Wave BMS blaming a failed 47 µH inductor for the
-same spinning-LED symptom. Mine has a `470` inductor in the same place, so I checked it —
-it's not loose, and it wasn't my problem. Worth checking, not worth assuming.
+**Photos** — `media/bms/bms-detail-ic1.jpg` (component side, MOSFET bank), `media/bms/bms-on-pack-02.jpg` (daughterboard connector)
 
-### Pass 1 — dry mechanical
-
-Clean, **dry** toothbrush. Worked the visible corrosion off the two uncoated areas.
-
-Pack went from state 1 to state 2 — the indicator died entirely. That looks like you've made
-it worse. Keep going.
-
-### Pass 2 — solvent
-
-There was a white film left on the MOSFETs that the brush didn't shift. **99% isopropyl
-alcohol**, sparingly, then dried before reconnecting anything.
-
-The 99% grade matters. Drugstore rubbing alcohol is mostly water with additives that leave a
-residue, which is the opposite of what you want on a board you can't rinse.
-
-**[FILL BEFORE POSTING: how long you actually left it drying between each state — hours, and
-whether you used any airflow or desiccant. The record says "24 hours" once as a plan, not as
-a log.]**
-
-**[FILL BEFORE POSTING: whether that white film ever fully came off the MOSFETs, or whether
-it was still there when you coated over it. If it was coated over, say so — it's a latent
-problem and people should know.]**
-
-### The result
-
-Fully recovered. All functionality back to normal, and it's been in service since.
+**Gap** — no photograph of the corrosion exists, before or after cleaning.
 
 ---
 
-## Then I coated it properly
+## 4. The fault sequence
 
-Once it was working — **and only once it was working** — I coated the board, including the
-two areas Exway left bare.
+**On record** — five states, in order:
 
-**MG Chemicals 422C.** Acrylic–silicone blend, UL94 V-0, rated to 200 °C.
+| # | Behaviour |
+| --- | --- |
+| 1 | Four LEDs chasing in a circle, continuous, unstoppable |
+| 2 | No LED at all. Charger connected, no charge |
+| 3 | Loop: charger red → **one** LED on → LED goes completely dark as charger turns green → LED cold-boots, charger red → repeat |
+| 4 | Same loop, but **three** LEDs in sequence before each shutdown |
+| 5 | Normal |
 
-Two reasons I picked it over anything else:
+- State 3 detail on record: the LED went **completely dark** at the same instant the charger went green, then **cold-booted**. Not just a MOSFET opening — the controller was power-cycling.
 
-**It has a UV indicator.** It fluoresces under UV-A, so you can check your own coverage
-instead of guessing. Take it into sunlight or hit it with a UV torch and any gap shows up as
-a dark patch. This is genuinely the best part — coating a board blind is how you miss a
-corner and repeat the failure.
+**Only you**
+- Roughly when each state started, and what you'd just done before it changed.
+- Which state made you think it was recoverable.
 
-![The coated board in sunlight. The blue glow is the UV indicator fluorescing — that's not the colour of the product, and it's not corrosion](../../media/waterproofing/bms-coated-03.jpg)
-
-**It stays repairable.** 422C can be soldered through for rework or removed with a stripper.
-If you pot a BMS in epoxy you've made it a disposable part. Don't do that to a board you may
-need to fix.
-
-**Applied with a small brush, not the aerosol.** The board is covered in connectors that
-have to stay clean, and a brush gives you control the spray can doesn't.
-
-**Surface prep: 99% IPA**, same bottle as the cleaning.
-
-**[FILL BEFORE POSTING: how many coats, how long between them, and total cure time before it
-went back in the board.]**
-
-**[FILL BEFORE POSTING: what you masked off before coating — the connectors, the cell-tap
-pads, any sense points. This is the step where a coating job goes wrong, and it's the most
-useful paragraph you can write here.]**
-
-**[FILL BEFORE POSTING: did you actually UV-check the coverage afterwards, or assume it?]**
+**Photos** — `media/battery/bay-open-01.jpg` (status LED ring lit, bay open)
 
 ---
 
-## One thing I want to be straight about
+## 5. What was ruled out
 
-**I never measured the individual cell group voltages.** Not once, in any fault state.
+**On record**
+- **Discharge side fine** — pack installed on the board mid-fault, rode normally. Fault confined to charge path.
+- **`470` inductor not the cause** — another published Wave BMS teardown blames a failed 47 µH inductor for the same symptom. Yours was checked: "it's not loose at all". Inspected, never measured.
+- **BMS chip identity** — never resolved.
+- **Not done deliberately:** `B−` to `P−` never shorted; pack never force-charged across raw cell terminals; no reset/wake pin touched; board not recoated while the fault was live.
 
-So I can't actually prove what was wrong. "Contamination on the charge circuitry, cleaned
-off" fits every observation I have. So does "one cell group was sitting at its overvoltage
-limit and settled." The pack is back in service with that unresolved, and I'd rather say so
-than write this up as a clean diagnosis it isn't.
-
-The only electrical reading I ever took was **38 V**, and I didn't record which terminal
-pair it came from.
-
-If you're doing this repair: **get a multimeter on the balance taps before you touch
-anything.** It's the measurement I skipped and the one that would have actually answered the
-question. Learn from that rather than from my LED table.
+**Only you**
+- Why you ruled out the inductor by feel rather than measuring.
+- Anything else you tested that isn't listed.
 
 ---
 
-## Materials
+## 6. Cleaning — pass 1 (dry)
 
-| Item | Spec | What for |
-| --- | --- | --- |
-| MG Chemicals 422C | 55 mL bottle | Conformal coating, UV indicator |
-| 99% isopropyl alcohol | Delon, 473 mL | Cleaning and surface prep |
-| Small paint brush | ~6 mm, wooden handle | Applying the coating |
-| Toothbrush | Clean, dry | First cleaning pass |
-| Multimeter | — | The thing I should have used more |
+**On record**
+- Clean, **dry** toothbrush on the two uncoated areas.
+- Pack went state 1 → state 2 across this pass. Indicator died entirely.
 
----
-
-## Open questions I'd take answers on
-
-- **What is the actual cell configuration?** The ESC label says DC 36 V and the battery label
-  gives 42.5 V charge input, which both divide cleanly by ten and by nothing else — so 10S.
-  But the cell-tap silkscreen on the BMS only reads up to `7P` in any photo I have. If you've
-  counted the taps on yours, I'd like to know.
-- **What is `IC1`?** 48-pin TQFP, marking not legible in any photo I've taken. A part number
-  there would unlock a datasheet and make all of this a lot less guesswork.
-- **What is the charge-port daughterboard for?** Three wires from the charge port to a small
-  PCB glued to the casing, and those three aren't connected to power. Never worked out what
-  it does.
+**Only you**
+- How aggressive you were, and whether you worried about the brush.
+- Your reaction when it got worse.
 
 ---
 
-## Posting notes
+## 7. Cleaning — pass 2 (solvent)
 
-*Not part of the Reddit post — delete this section before posting.*
+**On record**
+- White film left on the MOSFETs that the brush didn't shift; "IPA is not cleaning properly".
+- **99% IPA**, used sparingly, dried before reconnecting anything.
+- Pack was not left cycling on the charger to dry — disconnected and left open between attempts.
 
-**Before you post:**
+**Only you**
+- Drying time between each state, in hours. Airflow or desiccant?
+- Did the white film ever fully come off, or was it still there when you coated over it?
+- How you applied the IPA given you couldn't flood the board.
 
-1. Resolve every `[FILL BEFORE POSTING: ...]` block above. There are six. Each one is a
-   fact only you have.
-2. Images don't work as repo-relative paths on Reddit. Upload them and either use a gallery
-   post or link an album. Suggested order and captions:
-   - `media/bms/bms-detail-ic1.jpg` — "BMS component side. MOSFET bank is the lower half — uncoated from the factory."
-   - `media/bms/bms-on-pack-02.jpg` — "The daughterboard connector, the other uncoated area."
-   - `media/battery/bay-open-01.jpg` — "Status LED ring, lit, battery bay open."
-   - `media/waterproofing/bms-coated-03.jpg` — "Coated with 422C, in sunlight. The blue is the UV indicator, not the product colour."
-   - `media/waterproofing/bms-coated-05.jpg` — "Coverage around the connectors and cell-tap edge."
-3. **There is no photograph of the corrosion itself**, before or after cleaning. That is the
-   weakest point of the post — it's the whole premise and there's no picture of it. Consider
-   saying so explicitly rather than letting someone notice.
-4. Suggested subreddits: r/ElectricSkateboarding, r/eskate. Check each one's self-promo and
-   image rules first.
-5. Suggested title: *"PSA for Exway Wave owners: the factory conformal coating stops in two
-   places, and that's exactly where mine corroded"* — leads with the transferable finding
-   rather than with your repair.
+---
 
-**Repo cross-references:** this guide is the public-facing version of
-[battery-repair.md](../repairs/battery-repair.md) and
-[battery-waterproofing.md](../repairs/battery-waterproofing.md). Those hold the full
-evidence markers and the complete TODO list; this one is written for a stranger and
-deliberately drops the apparatus. Keep the facts in sync — if a `[FILL]` gets answered here,
-answer the matching TODO there too.
+## 8. Recovery
+
+**On record**
+- Full recovery. Your words: "I have completely dried the board. All functionality is back to normal."
+- In service since 28 Aug 2026.
+
+**Only you**
+- How long before you trusted it.
+- First ride after.
+
+---
+
+## 9. The coating
+
+**On record**
+- **MG Chemicals 422C.** Acrylic–silicone blend, UL94 V-0, rated to 200 °C, 55 mL bottle.
+- **UV indicator** — fluoresces under UV-A, so coverage can be checked; gaps show as dark patches.
+- The blue in the photos is that indicator under sunlight, not the product colour and not corrosion.
+- **Solderable-through and strippable** — unlike potting, doesn't make the board disposable.
+- Applied with a **small brush**, not the aerosol.
+- Surface prep: **99% IPA**.
+- Coating went on **only after** state 5.
+
+**Only you**
+- Number of coats, time between them, total cure before it went back in.
+- What you masked, and with what.
+- Did you UV-check coverage afterwards, or assume it?
+- Whether you coated the two factory-bare areas specifically, or the whole board.
+
+**Photos** — `media/waterproofing/bms-coated-03.jpg` (UV fluorescing in sunlight), `-05.jpg` (coverage at connectors and cell-tap edge)
+
+---
+
+## 10. Still unknown
+
+**On record**
+- **Cell group voltages were never measured**, in any fault state. Contamination vs. a marginal cell group was never distinguished.
+- Only electrical reading taken: **38 V**. Which terminal pair it came from wasn't recorded.
+- Cell configuration: ESC label says DC 36 V, battery label says 42.5 V charge input → both divide by ten → 10S. But BMS cell-tap silkscreen only reads to `7P` in any photo.
+- Charge-port daughterboard: three wires from the port to a small PCB glued to the casing, not connected to power. Function never determined.
+
+**Only you**
+- Whether you want this section in the post at all.
+- Whether you've measured anything since.
+
+---
+
+## 11. Materials
+
+| Item | Spec |
+| --- | --- |
+| MG Chemicals 422C | 55 mL bottle |
+| 99% isopropyl alcohol | Delon, 473 mL |
+| Small paint brush | ~6 mm, wooden handle |
+| Toothbrush | clean, dry |
+| Multimeter | — |
+
+**Only you** — anything used that isn't listed. Cost, if you want it in.
+
+---
+
+## Reference
+
+Full versions with evidence markers: [battery-repair.md](../repairs/battery-repair.md),
+[battery-waterproofing.md](../repairs/battery-waterproofing.md),
+[BMS notes](../bms/README.md).
