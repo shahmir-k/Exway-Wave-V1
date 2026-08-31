@@ -273,10 +273,14 @@ Visible: a grass verge, a concrete pavement, the deck, and one orange Cloudwheel
 cylindrical object at the bottom of the frame is unidentified.
 
 **The vehicle was also photographed, at 22:50:01–22:50:08** — four frames, within seconds of
-the collision. They independently confirm the reported time and show a white Toyota Camry SE
-with its brake lights on. Those four are held in `photos/` but deliberately **not** placed
-into `media/`, because the licence plate and dealer frame are fully legible and this repo is
-intended to be public. See [media/README.md](../../media/README.md).
+the collision, showing a white Toyota Camry SE with its brake lights on. **That timestamp is
+what upgrades the collision time on this page from reported to confirmed.**
+
+Those four images are **not in this repo.** The licence plate and dealer frame are fully
+legible in them, this repository is public, and publishing a third party's plate is not
+something the record here requires — the timestamp does the evidential work on its own. They
+were removed from the working tree and from git history before the first push, and are held
+privately by the owner.
 
 > **TODO** — say what this photograph was actually taken to record. It is the only image
 > from the scene, and right now it documents *location* rather than *damage*: none of the

@@ -24,14 +24,16 @@ rotate 90° CW *and* reset the tag, or you will get a double rotation.
 
 ## Inventory
 
-189 originals. The 30 August batch is the silicone waterproofing session; the 29 August
+185 originals. The 30 August batch is the silicone waterproofing session; the 29 August
 batch is the teardown that preceded it.
 
-**Four photographs are deliberately not in `media/`.** The frames at 22:50 on 24 August
-show the vehicle involved in the collision, with its licence plate and dealer frame fully
-legible. They are kept in `photos/` as part of the record, but are not placed into the
-documentation, because this repo is intended to be public and they identify a third party's
-vehicle. Add or blur them as a deliberate decision, not by default.
+**Four photographs are deliberately absent from this repo.** The frames at 22:50:01–22:50:08
+on 24 August show the vehicle involved in the collision, with its licence plate and dealer
+frame fully legible. This repo is public and they identify a third party's vehicle, so they
+were removed from the working tree *and from git history* before the first push. The owner
+retains them privately. Their existence is recorded here, and on
+[the incident page](../docs/repairs/car-incident.md#photos), because they are what confirms
+the collision time — but the images themselves are not published.
 
 ### `board/` — identification
 | File | What it shows |
